@@ -98,23 +98,30 @@ int main(int argc, char *argv[])
     while (simple.loop())
     {
         Info<< "Time = " << runTime.timeName() << nl << endl;
+        // Check if flow is not frozen
+        if (!simple.frozenFlow())
+	{
+		// Do any mesh changes
+		mesh.controlledUpdate();
+		if (mesh.changing())
+		{
+		    MRF.update();
+		}
 
-        // Do any mesh changes
-        mesh.controlledUpdate();
+		// --- Pressure-velocity SIMPLE corrector
+		{
+		    #include "UEqn.H"
+		    #include "pEqn.H"
+		}
 
-        if (mesh.changing())
+		laminarTransport.correct();
+		turbulence->correct();
+	}
+
+        else
         {
-            MRF.update();
+        	Info << "Flow is frozen" << endl;
         }
-
-        // --- Pressure-velocity SIMPLE corrector
-        {
-            #include "UEqn.H"
-            #include "pEqn.H"
-        }
-
-        laminarTransport.correct();
-        turbulence->correct();
 
         runTime.write();
 
