@@ -98,9 +98,10 @@ int main(int argc, char *argv[])
     while (simple.loop())
     {
         Info<< "Time = " << runTime.timeName() << nl << endl;
-        // Check if flow is not frozen
-        if (!simple.frozenFlow())
-	{
+        if (simple.frozenFlow())
+	    {   
+            continue;
+        }
 		// Do any mesh changes
 		mesh.controlledUpdate();
 		if (mesh.changing())
@@ -116,20 +117,11 @@ int main(int argc, char *argv[])
 
 		laminarTransport.correct();
 		turbulence->correct();
-	}
-
-        else
-        {
-        	Info << "Flow is frozen" << endl;
-        }
-
+	
         runTime.write();
 
         runTime.printExecutionTime(Info);
     }
-
-    Info<< "End\n" << endl;
-
     return 0;
 }
 
