@@ -1,73 +1,117 @@
-<!--
-  *** Please read this first! ***
+### Pre-checks
 
-  Before opening a new issue, make sure to search for keywords in the issues
-  filtered by the "bug" label and check to see if it has already been reported
+- [ ] Please tick the box if all of the following is considered:
+  - This is a bug report, not a usage/support/consultancy question.
+  - Searched the [issue tracker](https://gitlab.com/openfoam/core/openfoam/-/issues) and did not find a matching report.
+  - Checked how the issue is rendered on the platform by using the
+`preview` tab above.
+  - Used [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/)
+  for the issue format.
 
-  You can see how your report will be rendered on the platform by using the
-  "preview" tab above
--->
-
-<!--
-  All text between these markers are comments and will not be present in the
-  report
--->
+---
 
 ### Summary
 
-<!-- Summarize the bug encountered concisely -->
+<!--
+One–two sentences to explain the issue, e.g.
+
+"pimpleFoam crashes with SIGFPE when using PIMPLE + AMI + LTS on v2512."
+-->
+
+**Reproducibility:** <!-- e.g. "100% (always)", "about 1 in 10 runs", etc. -->
+
+**Bug type (please check all that apply):**
+
+- [ ] Run-time crash / hanging (SIGSEGV / SIGFPE / abort)
+- [ ] Compilation failure
+- [ ] Wrong / non-physical results
+- [ ] Wrong theoretical approach
+- [ ] Performance / scaling issue
+- [ ] Documentation issue
+- [ ] Tutorial issue
+- [ ] Other (describe):
+
+---
+
+### Description
+
+**Expected behavior:** <!-- if applicable -->
+<!-- What you expect to happen -->
+
+**Actual behavior:** <!-- if applicable -->
+<!-- What actually happens -->
+
+**Relevant error logs, images, and/or data:** <!-- if applicable -->
+
+<!--
+- Use fenced code blocks, ```text```, for console output.
+- Include only the relevant part of long logs; attach full logs as files if this is a must.
+-->
+
+**Regression:** <!-- if applicable -->
+
+<!--
+Did this issue work in a previous OpenFOAM version or commit?
+
+Example: "Works in v2406 (commit X) but fails in v2512 (commit Y)".
+-->
+
+---
+
+### Minimal example case
+
+<!--
+Prefer a minimal and self-contained case.
+
+- Attach it as a `.zip`, `.tar.gz` etc., or link to a public repository.
+- Remove large/irrelevant data such as post-processing, hidden files etc.
+-->
+
+**Case attachment or link:** <!-- e.g. attachment or URL -->
+
+**Based on tutorial (if applicable):** <!-- e.g. "incompressible/simpleFoam/pitzDaily" -->
+
+---
 
 ### Steps to reproduce
 
-<!-- How one can reproduce the issue - this is very important -->
-
-### Example case
-
 <!--
-  If possible, please create a SMALL example and attach it to your report
+Be as precise as possible, ideally something a maintainer can copy‑paste.
 
-  If you are using an older version of OpenFOAM this will also determine
-  whether the bug has been fixed in a more recent version
+Example:
+
+1. `cd $FOAM_RUN`
+2. `cp -r $FOAM_TUTORIALS/incompressible/simpleFoam/pitzDaily .`
+3. Used `system/fvOptions` as follows: ...
+4. Run `simpleFoam -parallel`.
 -->
 
-### What is the current *bug* behaviour?
+1. <!-- First step -->
+2. <!-- Second step -->
+3. <!-- and so on… -->
 
-<!-- What actually happens -->
+---
 
-### What is the expected *correct* behavior?
+### Environment
 
-<!-- What you should see instead -->
+- OpenFOAM&reg; version : <!-- e.g. v2512, v2406, develop (SHA) etc. -->
+- HEAD commit      : <!-- e.g. `a1a3daca7e` -->
+- Installation     : <!-- e.g. Docker image, source build, operating-system build -->
+- Operating system : <!-- e.g. openSUSE Leap 15.5, Ubuntu 24.04, RHEL 9 etc. -->
+- Compiler         : <!-- e.g. GCC 13.2.0, Clang 15.0.7, ICC, etc. -->
+- MPI              : <!-- e.g. OpenMPI 4.1.6, MPICH 4.2.1, system vendor MPI etc. -->
+- Options          : <!-- e.g. `linux64GccDPInt32Opt`, custom wmake rules etc. -->
+- Hardware info    : <!-- e.g. CPU model, RAM etc. -->
+- Batch system (if relevant) : <!-- e.g. SLURM etc. -->
 
-### Relevant logs and/or images
-
-<!--
-  Paste any relevant logs - please use code blocks (```) to format console
-  output, logs, and code as it's very hard to read otherwise.
--->
-
-### Environment information
-
-<!--
-  Providing details of your set-up can help us identify any issues, e.g.
-  OpenFOAM version : v2512|v2506|v2412|v2406|v2312 etc
-  Operating system : ubuntu|openSUSE|RedHat etc
-  Hardware info    : any info that may help?
-  Compiler         : gcc|clang etc
- -->
-
-- OpenFOAM version :
-- Operating system :
-- Hardware info    :
-- Compiler         :
+---
 
 ### Possible fixes
 
 <!--
-  If you can, link to the line of code that might be responsible for the
-  problem
-
-  The "/label ~bug" text is a gitlab flag that will add the "bug" label to this
-  issue
+- Potential bug fixes or bug-fix ideas.
+- Link to the suspected code URL, or file name with line range.
+- Patches/commits/merge requests available in other vendors/repositories.
 -->
 
 /label ~bug
