@@ -1,15 +1,40 @@
-## About OpenFOAM
-OpenFOAM is a free, open source CFD software [released and developed by OpenCFD Ltd since 2004](http://www.openfoam.com/history/).
-It has a large user base across most areas of engineering and science, from both commercial and academic organisations.
-OpenFOAM has an extensive range of features to solve anything from complex fluid flows involving chemical reactions, turbulence and heat transfer, to acoustics, solid mechanics and electromagnetics.
-[See documentation](http://www.openfoam.com/documentation)
+<table align="center"><tr><td align="center" width="9999">
 
-OpenFOAM is professionally released every six months to include
+<a href="https://www.openfoam.com/">
+    <img src="https://www.openfoam.com/themes/bs4esi/img/openfoam-logo.png?v20210416" alt="OpenFOAM logo" title="OpenFOAM" align="center" height="60" />
+</a>
+
+<h4 align="center">Welcome to the Official OpenFOAM&reg; Repository!</a></h4>
+
+<h4 align="center">The Industry-Leading Open-Source Fluid Simulation Software</a></h4>
+
+<p align="center">
+  <a href="#key-features">Key Features</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#download">Download</a> •
+  <a href="#credits">Credits</a> •
+  <a href="#how-to-use">How To Use</a> •
+  <a href="#license">License</a>
+</p>
+</td></tr></table>
+
+[OpenFOAM&reg;](https://www.openfoam.com/) is the industry-leading,
+free, (forever) open-source, general-purpose computational fluid dynamics (CFD) software,
+[developed, maintained and released by Keysight Technologies](http://www.openfoam.com/history/).
+
+OpenFOAM&reg; has [an extensive range of features](http://www.openfoam.com/documentation) to solve anything from complex fluid flows involving chemical reactions, turbulence and heat transfer, to acoustics, solid mechanics and electromagnetics. For this reason, OpenFOAM&reg; developed a large user base across most areas of engineering and science, from both commercial and academic organisations.
+
+OpenFOAM&reg; is professionally released every six months to include
 customer sponsored developments and contributions from the community -
 individual and group contributors, integrations
-(eg, from FOAM-extend and OpenFOAM Foundation Ltd) as well as
-[governance guided activities](https://www.openfoam.com/governance/).
+(e.g. from FOAM-extend and OpenFOAM Foundation Ltd) as well as
+[OpenFOAM&reg; Governance guided activities](https://www.openfoam.com/governance/).
 
+## Key features
+
+## Installation
+
+You can build OpenFOAM&reg; from source or download pre-compiled binaries for Windows, MacOS, Linux and Unix-like operating systems.
 
 ## License
 
@@ -44,22 +69,6 @@ For example, for the OpenFOAM-v2512 version:
 ```
 source /installation/path/OpenFOAM-v2512/etc/bashrc
 ```
-
-## Compiling OpenFOAM
-
-If you are compiling OpenFOAM from source, please see the relevant
-guides:
-
-| Location    | Readme    | Requirements | Build |
-|-------------|-----------|--------------|-------|
-| [OpenFOAM][repo openfoam] | [readme][link openfoam-readme] | [system requirements][link openfoam-require] | [build][link openfoam-build] |
-| [ThirdParty][repo third] | [readme][link third-readme] | [system requirements][link third-require] | [build][link third-build] |
-
-
-If you need to modify the versions or locations of ThirdParty
-software, please read how the
-[OpenFOAM configuration][wiki-config] is structured.
-
 
 ## How do I know which version I am currently using?
 
@@ -214,3 +223,5 @@ ThirdParty directory will contain either an `Allwmake` file or a
 - [Contacting OpenCFD](http://www.openfoam.com/contact/)
 
 Copyright 2016-2025 OpenCFD Ltd
+
+<!----------------------------------------------------------------------------->
