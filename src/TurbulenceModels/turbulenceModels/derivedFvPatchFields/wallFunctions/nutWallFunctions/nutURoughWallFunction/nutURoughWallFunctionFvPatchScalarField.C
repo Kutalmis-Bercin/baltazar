@@ -49,7 +49,7 @@ Foam::nutURoughWallFunctionFvPatchScalarField::calcNut() const
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const fvPatchVectorField& Uw = U(turbModel).boundaryField()[patchi];
 
@@ -97,7 +97,7 @@ Foam::nutURoughWallFunctionFvPatchScalarField::calcYPlus
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const tmp<scalarField> tnuw = turbModel.nu(patchi);
     const scalarField& nuw = tnuw();

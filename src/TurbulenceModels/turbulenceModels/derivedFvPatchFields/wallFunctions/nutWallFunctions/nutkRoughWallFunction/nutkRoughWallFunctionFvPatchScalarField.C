@@ -69,7 +69,7 @@ calcNut() const
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs()); 
 
     const tmp<volScalarField> tk = turbModel.k();
     const volScalarField& k = tk();

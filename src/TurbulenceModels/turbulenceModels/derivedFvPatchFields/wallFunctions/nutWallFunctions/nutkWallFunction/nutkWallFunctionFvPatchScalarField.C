@@ -56,7 +56,7 @@ calcNut() const
 
     const labelUList& faceCells = patch().faceCells();
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const tmp<volScalarField> tk = turbModel.k();
     const volScalarField& k = tk();
@@ -254,7 +254,7 @@ yPlus() const
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     tmp<volScalarField> tk = turbModel.k();
     const volScalarField& k = tk();

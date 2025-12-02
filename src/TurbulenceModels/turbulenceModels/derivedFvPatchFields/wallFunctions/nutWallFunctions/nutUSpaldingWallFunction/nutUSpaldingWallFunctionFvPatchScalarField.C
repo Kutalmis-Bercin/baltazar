@@ -121,7 +121,7 @@ Foam::nutUSpaldingWallFunctionFvPatchScalarField::calcUTau
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const fvPatchVectorField& Uw = U(turbModel).boundaryField()[patchi];
     const scalarField magUp(mag(Uw.patchInternalField() - Uw));
@@ -332,7 +332,7 @@ Foam::nutUSpaldingWallFunctionFvPatchScalarField::yPlus() const
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const fvPatchVectorField& Uw = U(turbModel).boundaryField()[patchi];
 
