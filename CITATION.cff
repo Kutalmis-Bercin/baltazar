@@ -5,7 +5,7 @@ message: >-
   metadata from this file.
 type: software
 authors:
-  - name: Keysight Technologies UK Ltd.
+  - name: Keysight Technologies
 repository-code: 'https://gitlab.com/openfoam/core/openfoam'
 url: 'https://www.openfoam.com/'
 keywords:
