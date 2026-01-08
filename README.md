@@ -26,7 +26,7 @@ OpenFOAM&reg; has [an extensive range of features](http://www.openfoam.com/docum
 OpenFOAM&reg; is professionally released every six months to include
 customer sponsored developments and contributions from the community -
 individual and group contributors, integrations
-(e.g. from FOAM-extend and OpenFOAM Foundation Ltd) as well as
+(e.g. from extend-project and OpenFOAM Foundation Ltd) as well as
 [OpenFOAM&reg; Governance guided activities](https://www.openfoam.com/governance/).
 
 ## Installation
