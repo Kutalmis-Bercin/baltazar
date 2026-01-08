@@ -26,13 +26,13 @@ Before creating your bug ticket, please check [the existing list of bugs](https:
 
 To create a bug ticket:
 
-- Go to [`Issues`](https://gitlab.com/openfoam/core/openfoam/-/issues)
-- Click [`New item`](https://docs.gitlab.com/user/project/issues/create_issues/) button on the top right panel
-- Select the `bug` template from the `Description` panel
+- Go to [`Issues`](https://gitlab.com/openfoam/core/openfoam/-/issues).
+- Click [`New item`](https://docs.gitlab.com/user/project/issues/create_issues/) button on the top right panel.
+- Select the `bug` template from the `Description` panel.
 - Fill out the required template with as many details as possible, the
 information it asks for help the maintainers and the OpenFOAM&reg; community
-resolve the issue faster
-- Hit the `Create issue` button on the bottom right panel
+resolve the issue faster.
+- Hit the `Create issue` button on the bottom right panel.
 
 Please note that the majority of activities of maintainers on the submitted
 issues are **voluntary**; therefore, considerable delays in responses may
@@ -48,7 +48,7 @@ To this end, please action as follows:
 - Choose an issue to work on.
 - Comment on the issue to let others know you are working on it to prevent
   duplicate effort.
-- Reproduce the issue
+- Reproduce the issue.
   - If you can't reproduce the issue or find simpler way to reproduce, comment
     on the issue. If you can, comment to confirm, noting your OpenFOAM&reg;
     environment if it's different.
@@ -66,21 +66,38 @@ When you hit a crash, hang, or clearly wrong physical/numerical behaviour:
 
 - Reduce it to a minimal reproducible example and capture the exact command
   line plus the relevant log output.
-- Report it via the OpenFOAM&reg; issue tracker selecting the `bug` template.
+- Report it via the OpenFOAM&reg; issue tracker by following the section:
+  [Reporting bugs](#reporting-bugs).
+
+### Reviewing existing merge requests
+
+You can also improve OpenFOAM&reg; quality by reviewing existing merge requests.
+You can browse open merge requests at
+[Merge requests](https://gitlab.com/openfoam/core/openfoam/-/merge_requests).
+
+When reviewing a merge request, try to stress test the changes and report
+anything suspicious directly in the merge-request discussion.
+
+> Please refrain from asking questions for general learning or conceptual
+explanations such as "How does this code work?".
+
+If the problem needs broader tracking, report it via the OpenFOAM&reg; issue
+tracker by following the section: [Reporting bugs](#reporting-bugs), and link
+the issue in the merge-request discussion.
 
 ### Contributing to the OpenFOAM&reg; code
 
 To add your contributions, either bug fixes or enhancements or brand-new
 functionalities, you can follow the terminal-based steps below by substituting
-`<>`-enclosed texts, or adopting any other suitable method that differs from
-the list below, e.g. using
+`<>`-enclosed texts, **or adopting any other suitable method that differs from
+the list below**, e.g. using
 [GitLab UI based steps](https://docs.gitlab.com/user/project/repository/branches/):
 
-- [Fork OpenFOAM&reg; repository](https://docs.gitlab.com/user/project/repository/forking_workflow/)
-  - Go to [OpenFOAM&reg; repository](https://gitlab.com/openfoam/core/openfoam)
-  - Click `Fork` button on the top right panel
-  - Fill out the `Fork project` form - preferably with `Only the default branch master` option active
-  - Click `Fork project` button at the bottom panel
+- [Fork OpenFOAM&reg; repository](https://docs.gitlab.com/user/project/repository/forking_workflow/).
+  - Go to [OpenFOAM&reg; repository](https://gitlab.com/openfoam/core/openfoam).
+  - Click `Fork` button on the top right panel.
+  - Fill out the `Fork project` form - preferably with `Only the default branch master` option active.
+  - Click `Fork project` button at the bottom panel.
 - Clone the forked repository using the terminal (`git` needs to be available - see [basic git operations](https://docs.gitlab.com/topics/git/basics/)):
 
 ```bash
@@ -99,33 +116,22 @@ git commit -m "ENH: <context-name>: <commit-message>"
 ```bash
 git push --set-upstream origin <feature-branch-name>
 ```
-- [Open a merge request targeting the `develop` branch in the OpenFOAM&reg; repository](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-- Fill out the required `merge request` template with as many details as possible
-- Click `Submit merge request` button
+- [Open a merge request targeting the `develop` branch in the OpenFOAM&reg; repository](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/).
+- Select the `community-contributions` template from the `Description` panel.
+- Fill out the template with as many details as possible.
+- Click `Submit merge request` button.
   - OpenFOAM&reg; maintainers will review your merge request, and provide
   feedback and ask questions. Note that the review is mostly *voluntary*; therefore,
-  please expect considerable delays in responses.
-- After your work merges, [unlink your fork](https://docs.gitlab.com/user/project/repository/forking_workflow/#unlink-a-fork) from its upstream repository or delete your fork if you don’t intend to make more contributions
-
+  please expect considerable delays in responses. Also, note that the merge
+  is not guaranteed.
+- After your work is merged, [unlink your fork](https://docs.gitlab.com/user/project/repository/forking_workflow/#unlink-a-fork) from its upstream repository or delete your fork if you don't intend to make more contributions.
 
 ### Licensing and copyright
 
 - OpenFOAM&reg; is distributed under the GNU General Public License version 3
-(GPLv3), see [COPYING](./COPYING) for the details.
+(GPLv3), see [LICENSE](./LICENSE.md) for the details.
 - By contributing to this repository, you agree that your contributions are
 licensed under the same terms as the project.
-<!-- In discussion
-
-- Only submit code and content that you are legally allowed to contribute
-(your own work or work you have the right to relicense under GPLv3).
-- Never submit AI-written code into OpenFOAM&reg; verbatim. The safest protocol
-is to write all the code as your own work, and use AI tools to review and
-improve the code in terms of various metrics.
-
-If your employer or funding organisation has specific requirements around
-licensing, ensure you have their ***official*** approval before submitting
-contributions.
--->
 
 ## Style guide
 
@@ -135,37 +141,37 @@ contributions.
 
 - In the title, start your commit message with one of the tags below - all in
 capitals:
-    - `BUG`: bug fixes for reported issues
-    - `DOC`: new or improved code documentation
-    - `COMP`: new or improved code related to compiler behaviour and compilation processes
-    - `CONFIG`: codes related to software configuration, e.g. `config.sh`
-    - `DEFEATURE`: codes or functionalities that need to be deprecated/removed
-    - `REVERT`: commits that need to be reverted
-    - `SUBMODULE`: codes related to the [`modules`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/modules) or [`plugins`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/plugins)
-    - `STYLE`: new or improved style changes, e.g. removing trailing blank lines
-    - `TUT`: any changes to the [`tutorials`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/tutorials)
-    - `ENH`: new or improved code for the remaining context
+    - `BUG`: Bug fixes for reported issues.
+    - `DOC`: New or improved code documentation.
+    - `COMP`: New or improved code related to compiler behaviour and compilation processes.
+    - `CONFIG`: Codes related to software configuration, e.g. `config.sh`.
+    - `DEFEATURE`: Codes or functionalities that need to be deprecated/removed.
+    - `REVERT`: Commits that need to be reverted.
+    - `SUBMODULE`: Codes related to the [`modules`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/modules) or [`plugins`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/plugins).
+    - `STYLE`: New or improved style changes, e.g. removing trailing blank lines.
+    - `TUT`: Any changes to the [`tutorials`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/tutorials).
+    - `ENH`: New or improved code for the remaining context.
 - Optionally, provide the context of the commit message. For example, if the
 changes are related to the [`functionObjects`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/src/functionObjects), continue the commit as such:
 ```git
 ENH: functionObjects: ...
 ```
-- Following `:`, use lowercase letters unless a specific word should be used
-- Use imperative clauses: e.g. use `add func ...` instead of `adds func ...` or `added func ...`
-- Limit the title message to 72 characters, preferably around 50 characters
+- Following `:`, use lowercase letters unless a specific word should be used.
+- Use imperative clauses: e.g. use `add func ...` instead of `adds func ...` or `added func ...`.
+- Limit the title message to 72 characters, preferably around 50 characters.
 - If applicable, crosslink the commit with the relevant issue after the title:
-e.g. `... (fixes #1234)` or `... (#1234)` - see [GitLab Doc](https://docs.gitlab.com/user/project/issues/crosslinking_issues/#from-commit-messages) for the details
-- No end punctuation
+e.g. `... (fixes #1234)` or `... (#1234)` - see [GitLab Doc](https://docs.gitlab.com/user/project/issues/crosslinking_issues/#from-commit-messages) for the details.
+- No end punctuations.
 
 #### Commit body
 
-- Optional - you do not need to add more text if the title is sufficient
-  - If still necessary, explain what changed and why
-  - If applicable, note what needs to be done further
-- Always leave the second line blank
-- Wrap the body message to 72 characters
-- Use imperative clauses: e.g. use `add func ...` instead of `adds func ...` or `added func ...`
-- Use hypens for the bullet points, if needed, e.g.
+- Optionally, you do not need to add more text if the title is sufficient.
+  - If still necessary, explain what changed and why.
+  - If applicable, note what needs to be changed further.
+- Always leave the second line blank.
+- Wrap the body message to 72 characters.
+- Use imperative clauses: e.g. use `add func ...` instead of `adds func ...` or `added func ...`.
+- Use hypens for the bullet points, if needed, e.g.:
 ```
 <tag>: <context>: <message>
 
@@ -175,7 +181,7 @@ e.g. `... (fixes #1234)` or `... (#1234)` - see [GitLab Doc](https://docs.gitlab
 
 #### Commit authorship
 
-- You can use your real name or pseudonyms
+- You can use your real name or pseudonyms.
 - You do not need to use your actual email address.
 - If the commit belongs to multiple developers, consider adding the co-authors
 at the end of the commit body, e.g.:
@@ -183,24 +189,25 @@ at the end of the commit body, e.g.:
 Co-authored-by: name <additional-dev-1@example.com>
 Co-authored-by: name <additional-dev-2@example.com>
 ```
-- You can sign your work - the sign-off is a simple line at the end of the explanation for the commit, e.g.
+- You can sign your work - the sign-off is a simple line at the end of the
+  explanation for the commit, e.g.:
 ```git
 Signed-off-by: Joe Smith <joe.smith@email.com>
 ```
 
 ### Code guidelines
 
-Please follow the following incomplete style guides for various aspects of the
+Please follow the following evolving style guides for various aspects of the
 OpenFOAM&reg; code:
 
 - [Code development](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/git-workflow):
-Suggestions for git-based workflows
+Suggestions for git-based workflows.
 - [Coding patterns](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/patterns/patterns):
-Frequently encountered OpenFOAM&reg; idioms
+Frequently encountered OpenFOAM&reg; idioms.
 - [File naming](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/style/filenames):
-Naming conventions used in OpenFOAM&reg;
-- [Coding style](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/style/style): Coding style in OpenFOAM&reg;
-- [Coding scripts](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/scripts/scripts): General coding scripts for OpenFOAM&reg;
+Naming conventions used in OpenFOAM&reg;.
+- [Coding style](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/style/style): Coding style in OpenFOAM&reg;.
+- [Coding scripts](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/scripts/scripts): General coding scripts for OpenFOAM&reg;.
 
 ## Code of conduct
 
@@ -210,7 +217,8 @@ when participating in this repository.
 
 ## Contact
 
-Please do not hesitate to contact us via the [Contact Us](https://www.openfoam.com/contact-us) online form
+Please do not hesitate to contact us via the
+[Contact Us](https://www.openfoam.com/contact-us) online form
 if you have any feedback outside of the contribution scope.
 
 ## Acknowledgements
@@ -219,6 +227,7 @@ We appreciate the efforts of the entire habitat of OpenFOAM&reg; users in
 [contributing](./CONTRIBUTORS.md) to the improvement and evolution of this
 powerful CFD tool.
 
-Thank you again for your interest and contributions to the OpenFOAM&reg; software!
+Thank you again for your interest and contributions to the OpenFOAM&reg;
+software!
 
 <!----------------------------------------------------------------------------->
