@@ -31,15 +31,12 @@ Select all that apply:
 
 #### Backward compatibility
 
-<!-- Summarise any breaking changes, deprecations, removals, renames.
-     If nothing changes, write "N/A". -->
+Select all that apply if the backward compatibility is intact:
 
-- Public dictionaries and entries:
-  <!-- Can existing dictionaries/cases run unmodified? Any silent breaks? -->
-- Public API:
-  <!-- Does existing core/community code compile unmodified without new warnings? -->
-- Results & performance:
-  <!-- Any justified changes in simulation output or performance? -->
+- [ ] Public dictionaries and entries <!-- Can existing dictionaries run unmodified? Do existing dictionaries silently break?-->
+- [ ] Public API <!-- Does existing core and community codes continue compile unmodified without new warnings? -->
+- [ ] Simulation output <!-- Does the new results match with the existing results within acceptable error bands unless the changes are justified? -->
+- [ ] Simulation performance <!-- Does the new performance match with the existing performance within acceptable error bands unless the changes are justified? -->
 
 ---
 

@@ -38,36 +38,22 @@ Select all that apply:
 
 #### Backward compatibility
 
+Select all that apply if the backward compatibility is intact:
+
+- [ ] Public dictionaries and entries <!-- Can existing dictionaries run unmodified? Do existing dictionaries silently break?-->
+- [ ] Public API <!-- Does existing core and community codes continue compile unmodified without new warnings? -->
+- [ ] Simulation output <!-- Does the new results match with the existing results within acceptable error bands unless the changes are justified? -->
+- [ ] Simulation performance <!-- Does the new performance match with the existing performance within acceptable error bands unless the changes are justified? -->
+
 <!--
+
+Otherwise, if any changes occur, please quantify and explain the changes and/or any consequences.
+
 Description of the new and/or improved changes to the public interface.
 
 Any breaking changes, deprecation, removal, renaming?
 
-If any changes, please quantify and explain the changes and/or any consequences.
-
-If nothing is changed, add N/A.
 -->
-
-##### Public dictionaries and entries:
-
-<!-- Can existing dictionaries run unmodified? -->
-
-<!-- Do existing dictionaries silently break?-->
-
-##### Public API:
-
-<!-- Does existing core and community codes continue compile unmodified
-without new warnings? -->
-
-##### Simulation output:
-
-<!-- Does the new results match with the existing results within
-acceptable error bands unless the changes are justified? -->
-
-##### Simulation performance:
-
-<!-- Does the new performance match with the existing performance within
-acceptable error bands unless the changes are justified? -->
 
 ---
 
@@ -110,20 +96,20 @@ Prefer a minimal and self-contained case.
 Please check the following as far as reasonably possible:
 
 - [ ] Code follows the code guidelines:
+  - [CONTRIBUTING.md](./../../CONTRIBUTING.md).
   - [Code development](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/git-workflow):
-Suggestions for git-based workflows
+Suggestions for git-based workflows.
   - [Coding patterns](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/patterns/patterns):
-Frequently encountered OpenFOAM&reg; idioms
+Frequently encountered OpenFOAM&reg; idioms.
   - [File naming](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/style/filenames):
-Naming conventions used in OpenFOAM&reg;
-  - [Coding style](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/style/style): Coding style in OpenFOAM&reg;
-  - [Coding scripts](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/scripts/scripts): General coding scripts for OpenFOAM&reg;
-- [ ] The format of the merge request follows [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/).
+Naming conventions used in OpenFOAM&reg;.
+  - [Coding style](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/style/style): Coding style in OpenFOAM&reg;.
+  - [Coding scripts](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/scripts/scripts): General coding scripts for OpenFOAM&reg;.
+- [ ] The format of the merge request follows [GitLab Flavored Markdown](https://docs.gitlab.com/user/markdown/).
 - [ ] OpenFOAM&reg; is distributed under the GNU General Public License version 3
 (GPLv3). By contributing to this repository, you agree that your contributions
-are legally allowed to contribute and llicensed under the same terms as the
-project. See [CONTRIBUTING.md](./../../CONTRIBUTING.md) and
-[COPYING](./../../COPYING) for details.
+are legally allowed to contribute and licensed under the same terms as the
+project. See [LICENCE.md](./../../LICENCE.md) for details.
 
 <!--
 ---
