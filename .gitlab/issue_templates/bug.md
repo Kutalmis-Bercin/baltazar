@@ -4,8 +4,8 @@
   - This is a bug report, not a usage/support/consultancy question.
   - Searched the [issue tracker](https://gitlab.com/openfoam/core/openfoam/-/issues) and did not find a matching report.
   - Checked how the issue is rendered on the platform by using the
-`preview` tab above.
-  - Used [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/)
+`Preview` button at the top panel.
+  - Used [GitLab Flavored Markdown](https://docs.gitlab.com/user/markdown/)
   for the issue format.
 
 ---
@@ -45,7 +45,7 @@ One–two sentences to explain the issue, e.g.
 
 <!--
 - Use fenced code blocks, ```text```, for console output.
-- Include only the relevant part of long logs; attach full logs as files if this is a must.
+- Include only the relevant part of long logs; avoid attaching full logs as files unless this is a must.
 -->
 
 **Regression:** <!-- if applicable -->
@@ -76,7 +76,7 @@ Prefer a minimal and self-contained case.
 ### Steps to reproduce
 
 <!--
-Be as precise as possible, ideally something a maintainer can copy‑paste.
+Be as precise as possible, ideally something a maintainer can copy‑paste, or can directly execute via a script in one go.
 
 Example:
 
