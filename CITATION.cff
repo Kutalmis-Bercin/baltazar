@@ -13,6 +13,6 @@ keywords:
   - OpenFOAM
   - Fluid Dynamics
 license: GPL-3.0-or-later
-commit: 615aae61d7e95e110ca842ca105c799d10f59178
-version: v2506
-date-released: '2025-06-30'
+commit: 87ed40d256
+version: v2512
+date-released: '2025-12-24'
