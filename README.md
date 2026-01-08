@@ -67,6 +67,141 @@ You can build OpenFOAM&reg; in different ways for Windows, macOS, Linux and Unix
   - [Guide for building from the source](https://gitlab.com/openfoam/core/openfoam/-/wikis/building)
 </details>
 
+If you are compiling OpenFOAM from source, please see the relevant
+guides:
+
+| Location    | Readme    | Requirements | Build |
+|-------------|-----------|--------------|-------|
+| [OpenFOAM][repo openfoam] | [readme][link openfoam-readme] | [system requirements][link openfoam-require] | [build][link openfoam-build] |
+| [ThirdParty][repo third] | [readme][link third-readme] | [system requirements][link third-require] | [build][link third-build] |
+
+
+If you need to modify the versions or locations of ThirdParty
+software, please read how the
+[OpenFOAM configuration][wiki-config] is structured.
+
+### How do I know which version I am currently using?
+
+The value of the `$WM_PROJECT_DIR` or even `$WM_PROJECT_VERSION` are
+not guaranteed to have any correspondence to the OpenFOAM release
+(API) value. If OpenFOAM has already been compiled, the build-time
+information is embedded into each application. For example, as
+displayed from `blockMesh -help`:
+```
+Using: OpenFOAM-com (2012) - visit www.openfoam.com
+Build: b830beb5ea-20210429 (patch=210414)
+Arch:  LSB;label=32;scalar=64
+```
+This output contains all of the more interesting information that we need:
+
+| item                  | value         |
+|-----------------------|---------------|
+| version               | com  (eg, local development branch) |
+| api                   | 2012          |
+| commit                | b830beb5ea    |
+| author date           | 20210429      |
+| patch-level           | (20)210414    |
+| label/scalar size     | 32/64 bits    |
+
+The Arch information may also include the `solveScalar` size
+if different than the `scalar` size.
+
+As can be seen in this example, the git build information is
+supplemented by the date when the last change was authored, which can
+be helpful when the repository contains local changes. If you simply
+wish to know the current API and patch levels directly, the
+`wmake -build-info` provides the relevant information even
+when OpenFOAM has not yet been compiled:
+```
+$ wmake -build-info
+make
+    api = 2012
+    patch = 210414
+    branch = master
+    build = 308af39136-20210426
+```
+Similar information is available with `foamEtcFile`, using the
+`-show-api` or `-show-patch` options. For example,
+```
+$ foamEtcFile -show-api
+2012
+
+$ foamEtcFile -show-patch
+210414
+```
+This output will generally be the easiest to parse for scripts.
+The `$FOAM_API` convenience environment variable may not reflect the
+patching changes made within the currently active environment and
+should be used with caution.
+
+### ThirdParty directory
+
+OpenFOAM normally ships with a directory of 3rd-party software and
+build scripts for some 3rd-party software that is either necessary or
+at least highly useful for OpenFOAM, but which are not necessarily
+readily available on every operating system or cluster installation.
+
+These 3rd-party sources are normally located in a directory parallel
+to the OpenFOAM directory. For example,
+```
+/path/parent
+|-- OpenFOAM-v2512
+\-- ThirdParty-v2512
+```
+There are, however, many cases where this simple convention is inadequate:
+
+* When no additional 3rd party software is actually required (ie, the
+  operating system or cluster installation provides it)
+
+* When we have changed the OpenFOAM directory name to some arbitrary
+  directory name, e.g. openfoam-sandbox2412, etc..
+
+* When we would like any additional 3rd party software to be located
+  inside of the OpenFOAM directory to ensure that the installation is
+  encapsulated within a single directory structure. This can be
+  necessary for cluster installations, or may simply be a convenient
+  means of performing a software rollout for individual workstations.
+
+* When we have many different OpenFOAM directories for testing or
+  developing various different features but wish to use or reuse the
+  same 3rd party software for them all.
+
+The solution for these problems is a newer, more intelligent discovery
+when locating the ThirdParty directory with the following precedence:
+
+1. PROJECT/ThirdParty
+   * for single-directory installations
+2. PREFIX/ThirdParty-VERSION
+   * this corresponds to the traditional approach
+3. PREFIX/ThirdParty-vAPI
+   * allows for an updated value of VERSION, *eg*, `v2512-myCustom`,
+     without requiring a renamed ThirdParty. The API value would still
+     be `2412` and the original `ThirdParty-v2512/` would be found.
+4. PREFIX/ThirdParty-API
+   * same as the previous example, but using an unadorned API value.
+5. PREFIX/ThirdParty-common
+   * permits maximum reuse for various versions, for experienced
+     users who are aware of potential version incompatibilities
+
+If none of these directories are found to be suitable, it reverts to
+using PROJECT/ThirdParty as a dummy location (even if the directory
+does not exist). This is a safe fallback value since it is within the
+OpenFOAM directory structure and can be trusted to have no negative
+side-effects. In the above, the following notation has been used:
+
+| name          | value         | meaning       |
+|---------------|---------------|---------------|
+| PROJECT       | `$WM_PROJECT_DIR`     | The OpenFOAM directory |
+| PREFIX        | `dirname $WM_PROJECT_DIR` | The OpenFOAM parent directory |
+| API           | `foamEtcFiles -show-api` |  The api or release version |
+| VERSION       | `$WM_PROJECT_VERSION` | The version we have chosen |
+
+To reduce the potential of false positive matches (perhaps some other
+software also uses ThirdParty-xxx for its naming), the directory test
+is accompanied by a OpenFOAM-specific sanity test. The OpenFOAM
+ThirdParty directory will contain either an `Allwmake` file or a
+`platforms/` directory.
+
 ## How to use
 
 You can start using OpenFOAM&reg; by launching a terminal<sup>[What is Linux terminal?](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview),[What is Windows terminal?](https://learn.microsoft.com/en-us/windows/terminal/)</sup> window and loading the OpenFOAM&reg; environment in the terminal.
@@ -136,6 +271,6 @@ Violations of the Trademark are monitored, and will be duly prosecuted.
 - [Governance](http://www.openfoam.com/governance/), [Governance Projects](https://www.openfoam.com/governance/projects)
 - [Contacting Keysight Technologies](http://www.openfoam.com/contact/)
 
-Copyright 2016-2025 OpenCFD Ltd
+Copyright 2016-2026 OpenCFD Ltd
 
 <!----------------------------------------------------------------------------->
