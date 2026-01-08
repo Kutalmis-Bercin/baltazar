@@ -25,8 +25,8 @@ OpenFOAM&reg; has [an extensive range of features](http://www.openfoam.com/docum
 
 OpenFOAM&reg; is professionally released every six months to include
 customer sponsored developments and contributions from the community -
-individual and group contributors, integrations
-(e.g. from extend-project and OpenFOAM Foundation Ltd) as well as
+individual and group contributors, integrations, e.g. from extend-project and
+OpenFOAM Foundation Ltd., as well as
 [OpenFOAM&reg; Governance guided activities](https://www.openfoam.com/governance/).
 
 ## Installation
@@ -65,26 +65,24 @@ You can build OpenFOAM&reg; in different ways for Windows, macOS, Linux and Unix
 - **Method**: Download the source code and compile it yourself. This is typically done on Linux or within a WSL environment, and it requires all necessary dependencies to be manually installed.
 - **Instructions**:
   - [Guide for building from the source](https://gitlab.com/openfoam/core/openfoam/-/wikis/building)
-</details>
+  - See the following table for the specifics:
 
-If you are compiling OpenFOAM from source, please see the relevant
-guides:
-
-| Location    | Readme    | Requirements | Build |
+| Location    | README    | Requirements | Build |
 |-------------|-----------|--------------|-------|
-| [OpenFOAM][repo openfoam] | [readme][link openfoam-readme] | [system requirements][link openfoam-require] | [build][link openfoam-build] |
-| [ThirdParty][repo third] | [readme][link third-readme] | [system requirements][link third-require] | [build][link third-build] |
+| [OpenFOAM&reg;][repo openfoam] | [README][link openfoam-readme] | [System requirements][link openfoam-require] | [Build][link openfoam-build] |
+| [ThirdParty][repo third] | [README][link third-readme] | [System requirements][link third-require] | [Build][link third-build] |
 
 
 If you need to modify the versions or locations of ThirdParty
 software, please read how the
-[OpenFOAM configuration][wiki-config] is structured.
+[OpenFOAM&reg; configuration][wiki-config] is structured.
+</details>
 
 ### How do I know which version I am currently using?
 
 The value of the `$WM_PROJECT_DIR` or even `$WM_PROJECT_VERSION` are
-not guaranteed to have any correspondence to the OpenFOAM release
-(API) value. If OpenFOAM has already been compiled, the build-time
+not guaranteed to have any correspondence to the OpenFOAM&reg; release
+(API) value. If OpenFOAM&reg; has already been compiled, the build-time
 information is embedded into each application. For example, as
 displayed from `blockMesh -help`:
 ```
@@ -111,7 +109,7 @@ supplemented by the date when the last change was authored, which can
 be helpful when the repository contains local changes. If you simply
 wish to know the current API and patch levels directly, the
 `wmake -build-info` provides the relevant information even
-when OpenFOAM has not yet been compiled:
+when OpenFOAM&reg; has not yet been compiled:
 ```
 $ wmake -build-info
 make
@@ -136,13 +134,13 @@ should be used with caution.
 
 ### ThirdParty directory
 
-OpenFOAM normally ships with a directory of 3rd-party software and
+OpenFOAM&reg; normally ships with a directory of 3rd-party software and
 build scripts for some 3rd-party software that is either necessary or
-at least highly useful for OpenFOAM, but which are not necessarily
+at least highly useful for OpenFOAM&reg;, but which are not necessarily
 readily available on every operating system or cluster installation.
 
 These 3rd-party sources are normally located in a directory parallel
-to the OpenFOAM directory. For example,
+to the OpenFOAM&reg; directory. For example,
 ```
 /path/parent
 |-- OpenFOAM-v2512
@@ -153,16 +151,16 @@ There are, however, many cases where this simple convention is inadequate:
 * When no additional 3rd party software is actually required (ie, the
   operating system or cluster installation provides it)
 
-* When we have changed the OpenFOAM directory name to some arbitrary
+* When we have changed the OpenFOAM&reg; directory name to some arbitrary
   directory name, e.g. openfoam-sandbox2412, etc..
 
 * When we would like any additional 3rd party software to be located
-  inside of the OpenFOAM directory to ensure that the installation is
+  inside of the OpenFOAM&reg; directory to ensure that the installation is
   encapsulated within a single directory structure. This can be
   necessary for cluster installations, or may simply be a convenient
   means of performing a software rollout for individual workstations.
 
-* When we have many different OpenFOAM directories for testing or
+* When we have many different OpenFOAM&reg; directories for testing or
   developing various different features but wish to use or reuse the
   same 3rd party software for them all.
 
@@ -186,19 +184,19 @@ when locating the ThirdParty directory with the following precedence:
 If none of these directories are found to be suitable, it reverts to
 using PROJECT/ThirdParty as a dummy location (even if the directory
 does not exist). This is a safe fallback value since it is within the
-OpenFOAM directory structure and can be trusted to have no negative
+OpenFOAM&reg; directory structure and can be trusted to have no negative
 side-effects. In the above, the following notation has been used:
 
 | name          | value         | meaning       |
 |---------------|---------------|---------------|
-| PROJECT       | `$WM_PROJECT_DIR`     | The OpenFOAM directory |
-| PREFIX        | `dirname $WM_PROJECT_DIR` | The OpenFOAM parent directory |
+| PROJECT       | `$WM_PROJECT_DIR`     | The OpenFOAM&reg; directory |
+| PREFIX        | `dirname $WM_PROJECT_DIR` | The OpenFOAM&reg; parent directory |
 | API           | `foamEtcFiles -show-api` |  The api or release version |
 | VERSION       | `$WM_PROJECT_VERSION` | The version we have chosen |
 
 To reduce the potential of false positive matches (perhaps some other
 software also uses ThirdParty-xxx for its naming), the directory test
-is accompanied by a OpenFOAM-specific sanity test. The OpenFOAM
+is accompanied by a OpenFOAM&reg;-specific sanity test. The OpenFOAM&reg;
 ThirdParty directory will contain either an `Allwmake` file or a
 `platforms/` directory.
 
@@ -209,7 +207,7 @@ You can start using OpenFOAM&reg; by launching a terminal<sup>[What is Linux ter
 In its simplest form, simply source the appropriate `etc/bashrc` or `etc/cshrc` file to load the environment and start using OpenFOAM&reg; tools such as `blockMesh`:
 
 ```bash
-source <absolute path of the installation>/OpenFOAM-v2506/etc/bashrc
+source <absolute path of the installation>/OpenFOAM-v2512/etc/bashrc
 
 cd $FOAM_TUTORIALS/incompressible/simpleFoam/pitzDaily
 
@@ -236,7 +234,7 @@ permitted to use the Name and agreed Domain Name. For information on
 trademark use, please refer to the
 [trademark policy guidelines][link trademark].
 
-Please [contact OpenCFD](http://www.openfoam.com/contact) if you have
+Please [contact Keysight Technologies](http://www.openfoam.com/contact) if you have
 any questions about the use of the OpenFOAM&reg; trademark.
 
 Violations of the Trademark are monitored, and will be duly prosecuted.
@@ -258,7 +256,6 @@ Violations of the Trademark are monitored, and will be duly prosecuted.
 
 [wiki-config]: https://gitlab.com/openfoam/core/openfoam/-/wikis/configuring
 
-
 ## Useful links
 
 - [Source-code packs](https://dl.openfoam.com/source/)
@@ -269,8 +266,9 @@ Violations of the Trademark are monitored, and will be duly prosecuted.
 - [General wiki](http://wiki.openfoam.com/)
 - [C++ source code guide](https://api.openfoam.com/2506/)
 - [Governance](http://www.openfoam.com/governance/), [Governance Projects](https://www.openfoam.com/governance/projects)
-- [Contacting Keysight Technologies](http://www.openfoam.com/contact/)
+- [Contact Keysight Technologies](http://www.openfoam.com/contact/)
 
-Copyright 2016-2026 OpenCFD Ltd
+Copyright 2016-2025 OpenCFD Ltd
+Copyright 2026 Keysight Technologies
 
 <!----------------------------------------------------------------------------->
