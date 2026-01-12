@@ -230,4 +230,6 @@ powerful CFD tool.
 Thank you again for your interest and contributions to the OpenFOAM&reg;
 software!
 
+<!-- Copyright 2026 Keysight Technologies -->
+
 <!----------------------------------------------------------------------------->
