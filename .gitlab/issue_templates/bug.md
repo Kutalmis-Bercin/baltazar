@@ -1,16 +1,17 @@
-### Pre-checks
+<details open>
+<summary><strong>Checks</strong></summary>
 
-- [ ] Please tick the box if all of the following is considered:
-  - This is a bug report, not a usage/support/consultancy question.
-  - Searched the [issue tracker](https://gitlab.com/openfoam/core/openfoam/-/issues) and did not find a matching report.
-  - Checked how the issue is rendered on the platform by using the
-`Preview` button at the top panel.
-  - Used [GitLab Flavored Markdown](https://docs.gitlab.com/user/markdown/)
-  for the issue format.
+- **Please check and remove this text:**
+  - This is not a usage/support/consultancy question.
+  - Searched the [issue tracker](https://gitlab.com/openfoam/core/openfoam/-/issues) for duplicates.
+  - Removed any irrelevant template sections.
+  - Used [GitLab Flavored Markdown](https://docs.gitlab.com/user/markdown/).
+  - Used the `Preview` button to check formatting.
+</details>
 
----
 
-### Summary
+<details open>
+<summary><strong>Summary</strong></summary>
 
 <!--
 One–two sentences to explain the issue, e.g.
@@ -18,7 +19,7 @@ One–two sentences to explain the issue, e.g.
 "pimpleFoam crashes with SIGFPE when using PIMPLE + AMI + LTS on v2512."
 -->
 
-**Reproducibility:** <!-- e.g. "100% (always)", "about 1 in 10 runs", etc. -->
+**Reproducibility:** <!-- e.g., "always", "intermittent", "unknown", etc. -->
 
 **Bug type (please check all that apply):**
 
@@ -30,69 +31,68 @@ One–two sentences to explain the issue, e.g.
 - [ ] Documentation issue
 - [ ] Tutorial issue
 - [ ] Other (describe):
+</details>
 
----
-
-### Description
-
-**Expected behavior:** <!-- if applicable -->
-<!-- What you expect to happen -->
-
-**Actual behavior:** <!-- if applicable -->
-<!-- What actually happens -->
-
-**Relevant error logs, images, and/or data:** <!-- if applicable -->
+<details>
+<summary><strong>Click to expand/collapse all issue details</strong></summary>
+<details open>
+<summary><strong>Description</strong></summary>
 
 <!--
-- Use fenced code blocks, ```text```, for console output.
-- Include only the relevant part of long logs; avoid attaching full logs as files unless this is a must.
+
+Please answer whichever apply:
+
+- What is the problem? Expected and actual behaviours?
+- What is not the problem?
+- Where does the problem occur?
+- Where does the problem not occur?
+- When did the problem first occur?
+- When was everything OK?
+- What is the extent of the problem?
+- Attach relevant logs/images/data. No full logs/data
+
 -->
 
-**Regression:** <!-- if applicable -->
+**Regression:** <!-- Did this work in a previous version? (e.g., v2406 OK, v2512 fails) -->
+</details>
+
+
+<details open>
+<summary><strong>Minimal example case</strong></summary>
 
 <!--
-Did this issue work in a previous OpenFOAM version or commit?
+Provide a minimal, reproducible test case (attachment or URL).
 
-Example: "Works in v2406 (commit X) but fails in v2512 (commit Y)".
+Exclude large or irrelevant data (e.g., post-processing, hidden files).
 -->
 
----
+</details>
 
-### Minimal example case
 
-<!--
-Prefer a minimal and self-contained case.
-
-- Attach it as a `.zip`, `.tar.gz` etc., or link to a public repository.
-- Remove large/irrelevant data such as post-processing, hidden files etc.
--->
-
-**Case attachment or link:** <!-- e.g. attachment or URL -->
-
-**Based on tutorial (if applicable):** <!-- e.g. "incompressible/simpleFoam/pitzDaily" -->
-
----
-
-### Steps to reproduce
+<details open>
+<summary><strong>Steps to reproduce</strong></summary>
 
 <!--
-Be as precise as possible, ideally something a maintainer can copy‑paste, or can directly execute via a script in one go.
+Provide precise, copy-pasteable steps or a ready-to-run script.
 
 Example:
 
 1. `cd $FOAM_RUN`
 2. `cp -r $FOAM_TUTORIALS/incompressible/simpleFoam/pitzDaily .`
-3. Used `system/fvOptions` as follows: ...
-4. Run `simpleFoam -parallel`.
+3. Modify `system/fvOptions` as follows: ...
+4. `simpleFoam`
 -->
 
 1. <!-- First step -->
 2. <!-- Second step -->
-3. <!-- and so on… -->
+3. <!-- and so on ... -->
+</details>
 
----
 
-### Environment
+<details open>
+<summary><strong>Environment</strong></summary>
+
+<!-- Remove any row below if not applicable -->
 
 - OpenFOAM&reg; version : <!-- e.g. v2512, v2406, develop (SHA) etc. -->
 - HEAD commit      : <!-- e.g. `a1a3daca7e` -->
@@ -102,16 +102,18 @@ Example:
 - MPI              : <!-- e.g. OpenMPI 4.1.6, MPICH 4.2.1, system vendor MPI etc. -->
 - Options          : <!-- e.g. `linux64GccDPInt32Opt`, custom wmake rules etc. -->
 - Hardware info    : <!-- e.g. CPU model, RAM etc. -->
-- Batch system (if relevant) : <!-- e.g. SLURM etc. -->
+- Batch system     : <!-- e.g. SLURM etc. -->
+</details>
 
----
 
-### Possible fixes
+<details open>
+<summary><strong>Possible solutions</strong></summary>
 
 <!--
-- Potential bug fixes or bug-fix ideas.
-- Link to the suspected code URL, or file name with line range.
-- Patches/commits/merge requests available in other vendors/repositories.
+- Code fixes or solution ideas or workaround ideas.
+- Existing patches or MRs from external sources.
 -->
+</details>
+</details>
 
-/label ~bug
+<!----------------------------------------------------------------------------->
