@@ -1,122 +1,110 @@
-### Summary
+<details open>
+<summary><strong>Checks</strong></summary>
 
-<!-- What did you do? Description of the contributions -->
+- **Please check and remove this text:**
+  - Searched the [merge requests](https://gitlab.com/openfoam/core/openfoam/-/merge_requests) for duplicates.
+  - Used the code guidelines in [CONTRIBUTING.md](./../../CONTRIBUTING.md).
+  - Removed any irrelevant template sections.
+  - Cleaned up commit history (no temporary files/WIP commits).
+  - Used [GitLab Flavored Markdown](https://docs.gitlab.com/user/markdown/).
+  - Used the `Preview` button to check formatting.
+</details>
 
-<!-- Why did you do? Description of the motivation for the contributions -->
 
-<!-- What do the outcome mean in theory? How will it change in how we think things? -->
+<details open>
+<summary><strong>Summary</strong></summary>
 
-<!-- What do the outcome mean in practise? How will it change in how we do things? -->
+<!--
+One–two sentences to explain the contribution, e.g.
 
-<!-- What is the key benefit for the users? -->
+"Introduction of the dynamic-mesh capabilities into pisoFoam solver."
+-->
 
-<!-- What remains unresolved? What are the disadvantages and issues of the outcome? -->
-<!-- Known limitations or untested configurations, if any? -->
-
-<!-- Comparative illustrations -->
-
-##### Related issues / discussions
-
-- Fixes:   <!-- e.g. "Closes #1234" -->
-- Related: <!-- e.g. "Relates to #5678", external links -->
-
----
-
-### Changes
-
-Select all that apply:
+**Contribution type (please check all that apply):**
 
 - [ ] Bug fix
 - [ ] New feature / functionality
-- [ ] Performance improvement
+- [ ] API change
 - [ ] Clean‑up without any functional change
+- [ ] Performance improvement
 - [ ] Documentation
 - [ ] Tutorial
 - [ ] Non-bug behavioural change
-- [ ] Compilation / Build
+- [ ] Compilation / installation
 - [ ] Other (describe):
 
-#### Backward compatibility
+**Related issues:** <!-- e.g. "Closes #1234", "Relates to #5678" -->
+</details>
 
-Select all that apply if the backward compatibility is intact:
 
-- [ ] Public dictionaries and entries <!-- Can existing dictionaries run unmodified? Do existing dictionaries silently break?-->
-- [ ] Public API <!-- Does existing core and community codes continue compile unmodified without new warnings? -->
-- [ ] Simulation output <!-- Does the new results match with the existing results within acceptable error bands unless the changes are justified? -->
-- [ ] Simulation performance <!-- Does the new performance match with the existing performance within acceptable error bands unless the changes are justified? -->
+<details>
+<summary><strong>Click to expand/collapse all issue details</strong></summary>
+
+<details open>
+<summary><strong>Description</strong></summary>
+
+**Motivation**
 
 <!--
-
-Otherwise, if any changes occur, please quantify and explain the changes and/or any consequences.
-
-Description of the new and/or improved changes to the public interface.
-
-Any breaking changes, deprecation, removal, renaming?
-
+- Problem statement: What specific problem does the feature solve? Why this contribution?
+- Target: Which engineering field benefits most from this change?
 -->
 
----
+**Contribution**
 
-### Tests
+<!--
+- Change: What is added/changed?
+- Limitations: What are the problems/disadvantages of the contribution? Any existing alternatives?
+-->
+</details>
 
-#### Environment
 
-- OpenFOAM&reg; version : <!-- e.g. v2512, v2406, develop (SHA) etc. -->
-- HEAD commit      : <!-- e.g. `a1a3daca7e` -->
+<details open>
+<summary><strong>Verification & Tests</strong></summary>
+
+**Environment**
+
+- HEAD base commit : <!-- e.g. `a1a3daca7e` -->
 - Operating system : <!-- e.g. openSUSE Leap 15.5, Ubuntu 24.04, RHEL 9 etc. -->
 - Compiler         : <!-- e.g. GCC 13.2.0, Clang 15.0.7, ICC, etc. -->
 - MPI              : <!-- e.g. OpenMPI 4.1.6, MPICH 4.2.1, system vendor MPI etc. -->
 - Options          : <!-- e.g. `linux64GccDPInt32Opt`, custom wmake rules etc. -->
 
-#### Minimal example case
+**Minimal example case**
 
 <!--
-Prefer a minimal and self-contained case.
+Provide a minimal, reproducible test case (attachment or URL)
+with precise, copy-pasteable steps or a ready-to-run script.
 
-- Attach it as a `.zip`, `.tar.gz` etc., or link to a public repository.
-- Remove large/irrelevant data such as post-processing, hidden files etc.
+Preferably include parallel execution, interim write/read, and restart
+actions in the script.
+
+Exclude large or irrelevant data (e.g., post-processing, hidden files).
 -->
 
-**Case attachment or link:** <!-- e.g. attachment or URL -->
+**Backward compatibility**
 
-**Based on tutorial (if applicable):** <!-- e.g. "incompressible/simpleFoam/pitzDaily" -->
+Select all that apply if the backward compatibility is intact:
 
-#### Compilation tests
-
-<!-- List of compilation tests and their results -->
-
-#### Functional tests
-
-<!-- List of output and performance tests and their results -->
-
----
-
-### Final checklist
-
-Please check the following as far as reasonably possible:
-
-- [ ] Code follows the code guidelines:
-  - [CONTRIBUTING.md](./../../CONTRIBUTING.md).
-  - [Code development](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/git-workflow):
-Suggestions for git-based workflows.
-  - [Coding patterns](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/patterns/patterns):
-Frequently encountered OpenFOAM&reg; idioms.
-  - [File naming](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/style/filenames):
-Naming conventions used in OpenFOAM&reg;.
-  - [Coding style](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/style/style): Coding style in OpenFOAM&reg;.
-  - [Coding scripts](https://gitlab.com/openfoam/core/openfoam/-/wikis/coding/scripts/scripts): General coding scripts for OpenFOAM&reg;.
-- [ ] The format of the merge request follows [GitLab Flavored Markdown](https://docs.gitlab.com/user/markdown/).
-- [ ] OpenFOAM&reg; is distributed under the GNU General Public License version 3
-(GPLv3). By contributing to this repository, you agree that your contributions
-are legally allowed to contribute and licensed under the same terms as the
-project. See [LICENCE.md](./../../LICENCE.md) for details.
+- [ ] Public dictionaries and entries <!-- Can existing dictionaries run unmodified? Do existing dictionaries silently break?-->
+- [ ] Public API <!-- Do existing core and community codes continue to compile unmodified without new warnings? -->
+- [ ] Simulation output <!-- Do the new results match with the existing results within acceptable error bands, unless the changes are justified? -->
+- [ ] Simulation performance <!-- Does the new performance match with the existing performance within acceptable error bands, unless the changes are justified? -->
+- [ ] No new compilation warnings
 
 <!--
----
-### Additional notes
+Otherwise, if any changes occur, please quantify and explain the changes and/or any consequences.
 
-Anything else you want to add.
----
+Description of the new and/or improved changes to the public interface.
+
+Any breaking changes, deprecation, removal, renaming?
 -->
+
+**Results**
+
+<!-- Illustration/description of the functional and performance tests and their results -->
+
+</details>
+</details>
 
 <!----------------------------------------------------------------------------->
