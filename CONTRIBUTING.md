@@ -22,7 +22,7 @@ questions, please consider using community forums and user groups.
 Following these guidelines helps the maintainers and the OpenFOAM&reg; community
 understand your bug ticket, reproduce the issue, and facilitate its resolution.
 
-Before creating your bug ticket, please check [the existing list of bugs](https://gitlab.com/openfoam/core/openfoam/-/issues?sort=created_date&state=all&first_page_size=20).
+Before creating your bug ticket, please check [the existing list of bugs](https://gitlab.com/openfoam/core/openfoam/-/issues?sort=created_date&state=all&first_page_size=20&label_name=bug).
 
 To create a bug ticket:
 
