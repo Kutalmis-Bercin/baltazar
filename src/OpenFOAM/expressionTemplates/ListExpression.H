@@ -39,16 +39,13 @@ SourceFiles
 #ifndef Foam_ListExpression_H
 #define Foam_ListExpression_H
 
-// Assume execution headers are complete on the target system
-#define Foam_Expression_execution
-
 #include <cassert>
 
 // Parallel execution
 #if defined(_WIN32) || (defined(FOAM_REAL_GNUC) && (FOAM_REAL_GNUC < 10))
 // Ignore on mingw (needs tbb, which is less likely to be installed)
 // - older gcc also gives problems (has execution, but not everything...)
-#elif __has_include(<execution>) && defined(Foam_Expression_execution)
+#elif __has_include(<execution>)
     #include <execution>
 #endif
 
@@ -1215,7 +1212,7 @@ public:                                                                        \
     :                                                                          \
      u_(u), v_(v)                                                              \
     {                                                                          \
-        assert(u_.size() == -1 || v_.size() == -1 || u_.size() == v_.size());  \
+        assert(u_.size() <= 0 || v_.size() <= 0 || u_.size() == v_.size());    \
     }                                                                          \
     auto operator[](const label i) const                                       \
     {                                                                          \
@@ -1439,7 +1436,7 @@ public:                                                                        \
     :                                                                          \
      u_(u), v_(v)                                                              \
     {                                                                          \
-        assert(u_.size() == -1 || v_.size() == -1 || u_.size() == v_.size());  \
+        assert(u_.size() <= 0 || v_.size() <= 0 || u_.size() == v_.size());    \
     }                                                                          \
     auto operator[](const label i) const                                       \
     {                                                                          \
