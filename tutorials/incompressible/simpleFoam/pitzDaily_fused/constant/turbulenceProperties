@@ -19,7 +19,8 @@ simulationType      RAS;
 RAS
 {
     // Tested with kEpsilon, realizableKE, kOmega, kOmegaSST,
-    // ShihQuadraticKE, LienCubicKE.
+    // ShihQuadraticKE, LienCubicKE, incompressibleKEpsilon/
+    // incompressibleKOmegaSST (kEpsilon/kOmegaSST with expression templating)
     RASModel        kEpsilon;
 
     turbulence      on;
