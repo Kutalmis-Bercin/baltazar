@@ -39,13 +39,17 @@ SourceFiles
 #ifndef Foam_ListExpression_H
 #define Foam_ListExpression_H
 
+// Assume execution headers are complete on the target system
+#define Foam_Expression_execution
+
 #include <cassert>
+#include <iterator>
 
 // Parallel execution
 #if defined(_WIN32) || (defined(FOAM_REAL_GNUC) && (FOAM_REAL_GNUC < 10))
 // Ignore on mingw (needs tbb, which is less likely to be installed)
 // - older gcc also gives problems (has execution, but not everything...)
-#elif __has_include(<execution>)
+#elif __has_include(<execution>) && defined(Foam_Expression_execution)
     #include <execution>
 #endif
 
@@ -85,29 +89,52 @@ public:
     template<class Container>
     Container& fill(Container& lst) const
     {
-#ifdef _OPENMP
+        auto& expr = static_cast<E const&>(*this);
         int loopLen = this->size();
+#ifdef _OPENMP
         _Pragma("omp target teams distribute parallel for if(loopLen > 1000)")
         for(int i = 0; i < loopLen; ++i)
         {
-            auto src = static_cast<E const&>(*this).cbegin() + i;
+            auto src = expr.cbegin() + i;
             lst[i] = *src;
         }
 #else
-        std::copy
+    #if defined(__STDPAR__) && defined(__cpp_lib_execution) && (__cpp_lib_execution >= 201902L)
+        // //- Using iterators
+        // std::copy
+        // (
+        //     #if (defined(__APPLE__) && defined(__clang__)) || defined(_WIN32)
+        //     // Currently not working (2025-10-06) with par_unseq. Works with
+        //     // sequential.
+        //     #elif (__cpp_lib_execution >= 201902L)
+        //     std::execution::par_unseq,
+        //     #else
+        //     // Execution policy not supported
+        //     #endif
+        //     expr.cbegin(),
+        //     expr.cend(),
+        //     lst.begin()
+        // );
+        //- Using indexing to avoid issues with certain iterator types
+        // labelList idx(loopLen);
+        // for (label i = 0; i < loopLen; ++i)
+        // {
+        //     idx[i] = i;
+        // }
+        auto idx = std::views::iota(label(0), loopLen);
+        std::transform
         (
-            #if (defined(__APPLE__) && defined(__clang__)) || defined(_WIN32)
-            // Currently not working (2025-10-06) with par_unseq. Works with
-            // sequential.
-            #elif (__cpp_lib_execution >= 201902L)
             std::execution::par_unseq,
-            #else
-            // Execution policy not supported
-            #endif
-            static_cast<E const&>(*this).cbegin(),
-            static_cast<E const&>(*this).cend(),
-            lst.begin()
+            idx.begin(), idx.end(),
+            lst.begin(),
+            [&](label i) { return expr[i]; }
         );
+    #else
+        for (label i = 0; i < loopLen; ++i)
+        {
+            lst[i] = expr[i];
+        }
+    #endif
 #endif
         return lst;
     }
@@ -369,124 +396,123 @@ public:
         return elems_.size();
     }
 
-    //typedef typename UList<T>::const_iterator const_iterator;
-    struct const_iterator
-    {
-        // Minimalistic const_iter implementation
-        typedef typename UList<T>::const_iterator ConstIter;
-        typedef typename std::iterator_traits<ConstIter> ConstIterTraits;
-        using difference_type = typename ConstIterTraits::difference_type;
-        using value_type = typename ConstIterTraits::value_type;
-        using pointer = typename ConstIterTraits::pointer;
-        using reference = typename ConstIterTraits::reference;
-//using iterator_category = typename ConstIterTraits::iterator_category;
-        using iterator_category = std::random_access_iterator_tag;
+    typedef typename List<T>::const_iterator const_iterator;
+    // struct const_iterator
+    // {
+    //     // Minimalistic const_iter implementation
+    //     typedef typename UList<T>::const_iterator ConstIter;
+    //     typedef typename std::iterator_traits<ConstIter> ConstIterTraits;
+    //     using difference_type = typename ConstIterTraits::difference_type;
+    //     using value_type = typename ConstIterTraits::value_type;
+    //     using pointer = typename ConstIterTraits::pointer;
+    //     using reference = typename ConstIterTraits::reference;
+    //     using iterator_category = std::random_access_iterator_tag;
 
-        ConstIter base_;
+    //     ConstIter base_;
 
-        const_iterator(ConstIter it) : base_(it) {}
-        const_iterator() : base_() {}
-        ConstIter& operator=(ConstIter it)
-        {
-            base_ = it;
-            return base_;
-        }
+    //     const_iterator(ConstIter it) : base_(it) {}
+    //     const_iterator() : base_() {}
+    //     ConstIter& operator=(ConstIter it)
+    //     {
+    //         base_ = it;
+    //         return base_;
+    //     }
 
-    // Indexing operators
+    // // Indexing operators
 
-        value_type operator*() const
-        {
-            return *base_;
-        }
-        //value_type operator->() const
-        //{
-        //    return *base_;
-        //}
-        value_type operator[](const difference_type i) const
-        {
-           return *(base_+i);
-        }
+    //     value_type operator*() const
+    //     {
+    //         return *base_;
+    //     }
+    //     //value_type operator->() const
+    //     //{
+    //     //    return *base_;
+    //     //}
+    //     value_type operator[](const difference_type i) const
+    //     {
+    //        return *(base_+i);
+    //     }
 
-    // Increment/Decrement
+    // // Increment/Decrement
 
-        const_iterator& operator++()
-        {
-            ++base_;
-            return *this;
-        }
-        const_iterator operator++(int)
-        {
-            const_iterator old(*this);
-            ++base_;
-            return old;
-        }
-        const_iterator& operator--()
-        {
-            --base_;
-            return *this;
-        }
-        const_iterator operator--(int)
-        {
-            const_iterator old(*this);
-            --base_;
-            return old;
-        }
+    //     const_iterator& operator++()
+    //     {
+    //         ++base_;
+    //         return *this;
+    //     }
+    //     const_iterator operator++(int)
+    //     {
+    //         const_iterator old(*this);
+    //         ++base_;
+    //         return old;
+    //     }
+    //     const_iterator& operator--()
+    //     {
+    //         --base_;
+    //         return *this;
+    //     }
+    //     const_iterator operator--(int)
+    //     {
+    //         const_iterator old(*this);
+    //         --base_;
+    //         return old;
+    //     }
 
-    // Arithmetic operators
+    // // Arithmetic operators
 
-        const_iterator operator+(const difference_type i) const
-        {
-            return const_iterator(base_+i);
-        }
-        const_iterator operator-(const difference_type i) const
-        {
-            return const_iterator(base_-i);
-        }
-        difference_type operator-(const const_iterator& it) const
-        {
-            return (base_ - it.base_);
-        }
+    //     const_iterator operator+(const difference_type i) const
+    //     {
+    //         return const_iterator(base_+i);
+    //     }
+    //     const_iterator operator-(const difference_type i) const
+    //     {
+    //         return const_iterator(base_-i);
+    //     }
+    //     difference_type operator-(const const_iterator& it) const
+    //     {
+    //         return (base_ - it.base_);
+    //     }
 
-    // Comparison operators
+    // // Comparison operators
 
-        bool operator==(const const_iterator& it) const
-        {
-            return (base_ == it.base_);
-        }
-        bool operator!=(const const_iterator& it) const
-        {
-            return (base_ != it.base_);
-        }
-        bool operator<(const const_iterator& it) const
-        {
-            return (base_ < it.base_);
-        }
-        bool operator<=(const const_iterator& it) const
-        {
-            return (base_ <= it.base_);
-        }
-        bool operator>(const const_iterator& it) const
-        {
-            return (base_ > it.base_);
-        }
-        bool operator>=(const const_iterator& it) const
-        {
-            return (base_ >= it.base_);
-        }
+    //     bool operator==(const const_iterator& it) const
+    //     {
+    //         return (base_ == it.base_);
+    //     }
+    //     bool operator!=(const const_iterator& it) const
+    //     {
+    //         return (base_ != it.base_);
+    //     }
+    //     bool operator<(const const_iterator& it) const
+    //     {
+    //         return (base_ < it.base_);
+    //     }
+    //     bool operator<=(const const_iterator& it) const
+    //     {
+    //         return (base_ <= it.base_);
+    //     }
+    //     bool operator>(const const_iterator& it) const
+    //     {
+    //         return (base_ > it.base_);
+    //     }
+    //     bool operator>=(const const_iterator& it) const
+    //     {
+    //         return (base_ >= it.base_);
+    //     }
 
-    // Compound assignment
+    // // Compound assignment
 
-        const_iterator& operator+=(const difference_type n)
-        {
-            base_ += n;
-            return *this;
-        }
-        const_iterator& operator-=(const difference_type n)
-        {
-            base_ -= n;
-            return *this;
-        }
-    };
+    //     const_iterator& operator+=(const difference_type n)
+    //     {
+    //         base_ += n;
+    //         return *this;
+    //     }
+    //     const_iterator& operator-=(const difference_type n)
+    //     {
+    //         base_ -= n;
+    //         return *this;
+    //     }
+    // };
     auto cbegin() const
     {
         return const_iterator(elems_.cbegin());
@@ -565,7 +591,7 @@ public:
         return elems_().size();
     }
 
-    typedef typename T::const_iterator const_iterator;
+    typedef typename List<T>::const_iterator const_iterator;
     auto cbegin() const
     {
         return elems_().cbegin();
@@ -577,11 +603,11 @@ public:
     typedef typename List<T>::iterator iterator;
     auto begin()
     {
-        return elems_().begin();
+        return elems_.ref().begin();
     }
     auto end()
     {
-        return elems_().end();
+        return elems_.ref().end();
     }
 };
 
@@ -627,101 +653,101 @@ public:
         return elems_().size();
     }
 
-    //- Define our own iterator so we can refer to it. 'normal', e.g. double*
-    //  iterator will not work we'd have to use the iterator traits to get
-    //  at its e.g. difference_type from other classes. TBD.
-    struct const_iterator
-    {
-        // Minimalistic const_iter implementation
-        typedef typename T::const_iterator ConstIter;
-        typedef typename std::iterator_traits<ConstIter> ConstIterTraits;
-        using difference_type = typename ConstIterTraits::difference_type;
-        using value_type = typename ConstIterTraits::value_type;
-        using pointer = typename ConstIterTraits::pointer;
-        using reference = typename ConstIterTraits::reference;
-        using iterator_category = typename ConstIterTraits::iterator_category;
+    // //- Define our own iterator so we can refer to it. 'normal', e.g. double*
+    // //  iterator will not work we'd have to use the iterator traits to get
+    // //  at its e.g. difference_type from other classes. TBD.
+    // struct const_iterator
+    // {
+    //     // Minimalistic const_iter implementation
+    //     typedef typename T::const_iterator ConstIter;
+    //     typedef typename std::iterator_traits<ConstIter> ConstIterTraits;
+    //     using difference_type = typename ConstIterTraits::difference_type;
+    //     using value_type = typename ConstIterTraits::value_type;
+    //     using pointer = typename ConstIterTraits::pointer;
+    //     using reference = typename ConstIterTraits::reference;
+    //     using iterator_category = std::random_access_iterator_tag;
 
-        ConstIter base_;
+    //     ConstIter base_;
 
-        const_iterator(ConstIter it) : base_(it) {}
-        value_type operator*() const
-        {
-            return *base_;
-        }
-        value_type operator[](const difference_type i) const
-        {
-            return base_[i];
-        }
-        const_iterator& operator++()
-        {
-            ++base_;
-            return *this;
-        }
-        const_iterator operator++(int)
-        {
-            const_iterator old(*this);
-            ++base_;
-            return old;
-        }
-        const_iterator& operator--()
-        {
-            --base_;
-            return *this;
-        }
-        const_iterator operator--(int)
-        {
-            const_iterator old(*this);
-            --base_;
-            return old;
-        }
-        const_iterator operator+(const difference_type i) const
-        {
-            return const_iterator(base_+i);
-        }
-        const_iterator operator-(const difference_type i) const
-        {
-            return const_iterator(base_-i);
-        }
-        difference_type operator-(const const_iterator& it) const
-        {
-            return (base_ - it.base_);
-        }
-        bool operator==(const const_iterator& it) const
-        {
-            return (base_ == it.base_);
-        }
-        bool operator!=(const const_iterator& it) const
-        {
-            return (base_ != it.base_);
-        }
-        bool operator<(const const_iterator& it) const
-        {
-            return (base_ < it.base_);
-        }
-        bool operator<=(const const_iterator& it) const
-        {
-            return (base_ <= it.base_);
-        }
-        bool operator>(const const_iterator& it) const
-        {
-            return (base_ > it.base_);
-        }
-        bool operator>=(const const_iterator& it) const
-        {
-            return (base_ >= it.base_);
-        }
-        const_iterator& operator+=(const difference_type n)
-        {
-            base_ += n;
-            return base_;
-        }
-        const_iterator& operator-=(const difference_type n)
-        {
-            base_ -= n;
-            return base_;
-        }
-    };
-    //typedef typename T::const_iterator const_iterator;
+    //     const_iterator(ConstIter it) : base_(it) {}
+    //     value_type operator*() const
+    //     {
+    //         return *base_;
+    //     }
+    //     value_type operator[](const difference_type i) const
+    //     {
+    //         return base_[i];
+    //     }
+    //     const_iterator& operator++()
+    //     {
+    //         ++base_;
+    //         return *this;
+    //     }
+    //     const_iterator operator++(int)
+    //     {
+    //         const_iterator old(*this);
+    //         ++base_;
+    //         return old;
+    //     }
+    //     const_iterator& operator--()
+    //     {
+    //         --base_;
+    //         return *this;
+    //     }
+    //     const_iterator operator--(int)
+    //     {
+    //         const_iterator old(*this);
+    //         --base_;
+    //         return old;
+    //     }
+    //     const_iterator operator+(const difference_type i) const
+    //     {
+    //         return const_iterator(base_+i);
+    //     }
+    //     const_iterator operator-(const difference_type i) const
+    //     {
+    //         return const_iterator(base_-i);
+    //     }
+    //     difference_type operator-(const const_iterator& it) const
+    //     {
+    //         return (base_ - it.base_);
+    //     }
+    //     bool operator==(const const_iterator& it) const
+    //     {
+    //         return (base_ == it.base_);
+    //     }
+    //     bool operator!=(const const_iterator& it) const
+    //     {
+    //         return (base_ != it.base_);
+    //     }
+    //     bool operator<(const const_iterator& it) const
+    //     {
+    //         return (base_ < it.base_);
+    //     }
+    //     bool operator<=(const const_iterator& it) const
+    //     {
+    //         return (base_ <= it.base_);
+    //     }
+    //     bool operator>(const const_iterator& it) const
+    //     {
+    //         return (base_ > it.base_);
+    //     }
+    //     bool operator>=(const const_iterator& it) const
+    //     {
+    //         return (base_ >= it.base_);
+    //     }
+    //     const_iterator& operator+=(const difference_type n)
+    //     {
+    //         base_ += n;
+    //         return base_;
+    //     }
+    //     const_iterator& operator-=(const difference_type n)
+    //     {
+    //         base_ -= n;
+    //         return base_;
+    //     }
+    // };
+    typedef typename List<T>::const_iterator const_iterator;
     auto cbegin() const
     {
         return const_iterator(elems_().cbegin());
@@ -729,6 +755,166 @@ public:
     auto cend() const
     {
         return const_iterator(elems_().cend());
+    }
+};
+
+
+// Expressions on constants
+// ~~~~~~~~~~~~~~~~~~~~~~~~
+
+//- Expression wrap of a List with a uniform value
+template<class T>
+class UniformListWrap
+:
+    public ListExpression<UniformListWrap<T>>
+{
+private:
+
+    const label size_;
+
+    const T val_;
+
+
+public:
+
+    static constexpr bool is_leaf = false;
+
+    typedef T value_type;
+
+    // construct from components
+    UniformListWrap(const label size, const T val)
+    :
+        size_(size),
+        val_(val)
+    {}
+
+    // construct from components
+    UniformListWrap(const label size, const dimensioned<T>& val)
+    :
+        size_(size),
+        val_(val.value())
+    {}
+
+    T operator[](const label i) const
+    {
+        return val_;
+    }
+    auto size() const noexcept
+    {
+        return size_;
+    }
+
+    struct const_iterator
+    {
+        // Minimalistic const_iter implementation
+        using difference_type = std::ptrdiff_t;
+        using value_type = T;
+        using pointer = const T*;
+        using reference = const T&;
+        using iterator_category = std::random_access_iterator_tag;
+
+        difference_type count_{0};
+        const T val_{};
+
+        // default ctor (helps satisfy some requirements)
+        const_iterator() = default;
+
+        const_iterator(const difference_type count, const T val)
+        :
+            count_(count),
+            val_(val)
+        {}
+        reference operator*() const
+        {
+            return val_;
+        }
+        reference operator[](difference_type i) const
+        {
+           return val_;
+        }
+        const_iterator& operator++()
+        {
+            count_++;
+            return *this;
+        }
+        const_iterator operator++(int)
+        {
+            const_iterator old(*this);
+            ++count_;
+            return old;
+        }
+        const_iterator& operator--()
+        {
+            count_--;
+            return *this;
+        }
+        const_iterator operator--(int)
+        {
+            const_iterator old(*this);
+            --count_;
+            return old;
+        }
+        const_iterator operator+(difference_type i) const
+        {
+            return const_iterator(count_+i, val_);
+        }
+        const_iterator operator-(difference_type i) const
+        {
+            return const_iterator(count_-i, val_);
+        }
+        const_iterator& operator+=(difference_type n)
+        {
+            count_ += n;
+            return *this;
+        }
+        const_iterator& operator-=(difference_type n)
+        {
+            count_ -= n;
+            return *this;
+        }
+
+        // distance between iterators
+        difference_type operator-(const const_iterator& it) const
+        {
+            return count_ - it.count_;
+        }
+
+        bool operator==(const const_iterator& it) const
+        {
+            return count_ == it.count_;
+        }
+        bool operator!=(const const_iterator& it) const
+        {
+            return !operator==(it);
+        }
+        bool operator<(const const_iterator& it) const
+        {
+            return (count_ < it.count_);
+        }
+        bool operator<=(const const_iterator& it) const
+        {
+            return (count_ <= it.count_);
+        }
+        bool operator>(const const_iterator& it) const
+        {
+            return (count_ > it.count_);
+        }
+        bool operator>=(const const_iterator& it) const
+        {
+            return (count_ >= it.count_);
+        }
+        friend const_iterator operator+(difference_type n, const_iterator it)
+        {
+            return it + n;
+        }
+    };
+    auto cbegin() const
+    {
+        return const_iterator(0, val_);
+    }
+    auto cend() const
+    {
+        return const_iterator(size_, val_);
     }
 };
 
@@ -794,7 +980,6 @@ public:
 
         //- Iterator definition for E1
         typedef typename E1::const_iterator ConstIter;
-        //using difference_type = typename ConstIter::difference_type;
         using value_type = typename ConstIter::value_type;
         using pointer = typename ConstIter::pointer;
         using reference = typename ConstIter::reference;
@@ -1913,153 +2098,6 @@ public:
 
 // Expressions on constants
 // ~~~~~~~~~~~~~~~~~~~~~~~~
-
-//- Expression wrap of a List with a uniform value
-template<class T>
-class UniformListWrap
-:
-    public ListExpression<UniformListWrap<T>>
-{
-private:
-
-    const label size_;
-
-    const T val_;
-
-
-public:
-
-    static constexpr bool is_leaf = false;
-
-    typedef T value_type;
-
-    // construct from components
-    UniformListWrap(const label size, const T val)
-    :
-        size_(size),
-        val_(val)
-    {}
-
-    // construct from components
-    UniformListWrap(const label size, const dimensioned<T>& val)
-    :
-        size_(size),
-        val_(val.value())
-    {}
-
-    T operator[](const label i) const
-    {
-        return val_;
-    }
-    auto size() const noexcept
-    {
-        return size_;
-    }
-
-    struct const_iterator
-    {
-        // Minimalistic const_iter implementation
-        using difference_type = label;
-        using value_type = const T;
-        using pointer = const T*;
-        using reference = const T&;
-        using iterator_category = std::random_access_iterator_tag;
-
-        difference_type count_;
-
-        const T val_;
-
-        const_iterator(const difference_type count, const T val)
-        :
-            count_(count),
-            val_(val)
-        {}
-        value_type operator*() const
-        {
-            return val_;
-        }
-        value_type operator[](const difference_type i) const
-        {
-           return val_;
-        }
-        const_iterator& operator++()
-        {
-            count_++;
-            return *this;
-        }
-        const_iterator operator++(int)
-        {
-            const_iterator old(*this);
-            ++count_;
-            return old;
-        }
-        const_iterator& operator--()
-        {
-            count_--;
-            return *this;
-        }
-        const_iterator operator--(int)
-        {
-            const_iterator old(*this);
-            --count_;
-            return old;
-        }
-        const_iterator operator+(const difference_type i) const
-        {
-            return const_iterator(count_+i, val_);
-        }
-        const_iterator operator-(const difference_type i) const
-        {
-            return const_iterator(count_-i, val_);
-        }
-        difference_type operator-(const const_iterator& it) const
-        {
-            return (count_ - it.count_);
-        }
-        bool operator==(const const_iterator& it) const
-        {
-            return val_ == it.val_ && count_ == it.count_;
-        }
-        bool operator!=(const const_iterator& it) const
-        {
-            return !operator==(it);
-        }
-        bool operator<(const const_iterator& it) const
-        {
-            return (count_ < it.count_);
-        }
-        bool operator<=(const const_iterator& it) const
-        {
-            return (count_ <= it.count_);
-        }
-        bool operator>(const const_iterator& it) const
-        {
-            return (count_ > it.count_);
-        }
-        bool operator>=(const const_iterator& it) const
-        {
-            return (count_ >= it.count_);
-        }
-        const_iterator& operator+=(const difference_type n)
-        {
-            count_ += n;
-            return *this;
-        }
-        const_iterator& operator-=(const difference_type n)
-        {
-            count_ -= n;
-            return *this;
-        }
-    };
-    auto cbegin() const
-    {
-        return const_iterator(0, val_);
-    }
-    auto cend() const
-    {
-        return const_iterator(size_, val_);
-    }
-};
 
 //- Expression wrap of a uniform value without a List size
 template<class T>
