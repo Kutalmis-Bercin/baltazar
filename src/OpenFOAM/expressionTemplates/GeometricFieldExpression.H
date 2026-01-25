@@ -170,7 +170,7 @@ public:
         typedef Field<ActualType> FieldType;
         auto& bfld = fld.boundaryFieldRef();
         const label n = bfld.size();
-#ifdef FOAM_OFFLOAD
+#if defined(__STDPAR__)
         constexpr bool foam_offload = true;
 #else
         constexpr bool foam_offload = false;

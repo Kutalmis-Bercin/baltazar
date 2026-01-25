@@ -52,7 +52,10 @@ SourceFiles
 #elif __has_include(<execution>) && defined(Foam_Expression_execution)
     #include <execution>
 #endif
-
+#if defined(__STDPAR__) \
+    && defined(__cpp_lib_execution) && (__cpp_lib_execution >= 201902L)
+    #include <ranges>
+#endif
 #include "List.H"
 #include "labelPair.H"
 #include "dimensionedType.H"
@@ -99,7 +102,8 @@ public:
             lst[i] = *src;
         }
 #else
-    #if defined(__STDPAR__) && defined(__cpp_lib_execution) && (__cpp_lib_execution >= 201902L)
+    #if defined(__STDPAR__) \
+        && defined(__cpp_lib_execution) && (__cpp_lib_execution >= 201902L)
         // //- Using iterators
         // std::copy
         // (
@@ -2540,18 +2544,19 @@ public:
         data_.setSize(dataIndex);
         init();
     }
-    // template<class Container>
-    // ListsRefWrap(Container& ds, const labelUList& elems)
-    // {
-    //     data_.resize_nocopy(elems.size());
-    //     const label n = ds.size();
-    //     for (label i = 0; i < n; ++i)
-    //     {
-    //         V& vals = static_cast<V&>(ds[i]);
-    //         data_[i] = &vals;
-    //     }
-    //     init();
-    // }
+    template<class Container>
+    ListsRefWrap(Container& ds, const labelUList& elems)
+    {
+        // Only store selected chunks
+        const label n = elems.size();
+        data_.resize_nocopy(n);
+        for(label i = 0; i < n; i++)
+        {
+            V& vals = static_cast<V&>(ds[elems[i]]);
+            data_[i] = &vals;
+        }
+        init();
+    }
 
     void push_back(V* vec)
     {

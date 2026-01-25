@@ -46,6 +46,8 @@ SourceFiles
 #include "GeometricFieldExpression.H"
 #include "fvMesh.H"
 #include "surfaceFields.H"
+#include <type_traits>
+
 // #include <boost/core/demangle.hpp>
 // #include <typeinfo>
 // #include <iostream>
@@ -282,30 +284,19 @@ public:
         {
             {
                 // Assign to source.
-                // Pout<< "fvMatrixExpression::evaluate :" << nl
-                //     << " source  : "
-                //     << demangle(typeid(source())) << nl;
                 source().evaluate(m.source());
             }
             if (hasDiag())
             {
                 // Assign to diag. Also sets hasDiag.
-                // Pout<< "fvMatrixExpression::evaluate :" << nl
-                //     << " diag  : " << demangle(typeid(diag())) << nl;
                 diag().evaluate(m.diag());
             }
             if (hasUpper())
             {
-                // Pout<< "fvMatrixExpression::evaluate :" << nl
-                //     << " upper  : " << demangle(typeid(upper()))
-                // << nl;
                 upper().evaluate(m.upper());
             }
             if (hasLower())
             {
-                // Pout<< "fvMatrixExpression::evaluate :" << nl
-                //     << " lower  : " << demangle(typeid(lower()))
-                // << nl;
                 lower().evaluate(m.lower());
             }
             if (hasFaceFluxCorrection())
@@ -314,20 +305,93 @@ public:
             }
 
             // Do boundary
-            auto& intCoeffs = m.internalCoeffs();
-            auto& bouCoeffs = m.boundaryCoeffs();
-            const label n = intCoeffs.size();
-            for (label i = 0; i < n; ++i)
+            if (hasUpper() || hasLower())
             {
-                if (intCoeffs.set(i) && intCoeffs[i].size())
+                auto& intCoeffs = m.internalCoeffs();
+                auto& bouCoeffs = m.boundaryCoeffs();
+                const label n = intCoeffs.size();
+
+                typedef
+                    typename std::remove_reference_t<decltype(m.source())>::
+                    value_type value_type;
+                typedef Field<value_type> FieldType;
+
+#if defined(__STDPAR__)
+                constexpr bool foam_offload = true;
+#else
+                constexpr bool foam_offload = false;
+#endif
+                if constexpr (foam_offload)
                 {
-                    const auto intExpr = internalCoeffs(i);
-                    intExpr.evaluate(intCoeffs[i]);
+                    //- Parallel via ListsRefWrap. See GeometricFieldExpression.
+
+                    // Split into internal and boundary expressions
+                    std::vector<UpperExpr> intExprs;
+                    std::vector<UpperExpr> bouExprs;
+                    DynamicList<int> intID;
+
+                    intExprs.reserve(n);
+                    bouExprs.reserve(n);
+                    intID.reserve(n);
+                    for (label i = 0; i < n; ++i)
+                    {
+                        const auto intExpr = internalCoeffs(i);
+                        if (intExpr.size())
+                        {
+                            intExprs.emplace_back(intExpr);
+                            intID.emplace_back(i);
+                            if (!intCoeffs.set(i))
+                            {
+                                intCoeffs.set(i, new FieldType(intExpr.size()));
+                            }
+                            const auto bouExpr = boundaryCoeffs(i);
+                            bouExprs.emplace_back(bouExpr);
+                            if (!bouCoeffs.set(i))
+                            {
+                                bouCoeffs.set(i, new FieldType(bouExpr.size()));
+                            }
+                        }
+                    }
+
+                    // Internal : register 'chunks' for destination container
+                    ListsRefWrap<FieldType> intExpr
+                    (
+                        intCoeffs,
+                        static_cast<const labelUList&>(intID)
+                    );
+                    // Internal : evaluate all at once
+                    ListsRefWrap<UpperExpr>(intExprs).evaluate(intExpr, intID);
+
+                    // Boundary : register 'chunks' for destination container
+                    ListsRefWrap<FieldType> bouExpr
+                    (
+                        bouCoeffs,
+                        static_cast<const labelUList&>(intID)
+                    );
+                    // Boundary : evaluate all at once
+                    ListsRefWrap<UpperExpr>(bouExprs).evaluate(bouExpr, intID);
                 }
-                if (bouCoeffs.set(i) && bouCoeffs[i].size())
+                else
                 {
-                    const auto bouExpr = boundaryCoeffs(i);
-                    bouExpr.evaluate(bouCoeffs[i]);
+                    //- Sequential
+                    for (label i = 0; i < n; ++i)
+                    {
+                        const auto intExpr = internalCoeffs(i);
+                        if (intExpr.size())
+                        {
+                            if (!intCoeffs.set(i))
+                            {
+                                intCoeffs.set(i, new FieldType(intExpr.size()));
+                            }
+                            intExpr.evaluate(intCoeffs[i]);
+                            const auto bouExpr = boundaryCoeffs(i);
+                            if (!bouCoeffs.set(i))
+                            {
+                                bouCoeffs.set(i, new FieldType(bouExpr.size()));
+                            }
+                            bouExpr.evaluate(bouCoeffs[i]);
+                        }
+                    }
                 }
             }
 
@@ -722,6 +786,130 @@ public:
             typename Matrix::faceFluxFieldType& ffc =
                 *const_cast<this_type&>(elems_).faceFluxCorrectionPtr();
             return ffc;
+        }
+};
+
+
+/*---------------------------------------------------------------------------*\
+                    Class fvMatrixConstTmpWrap Declaration
+\*---------------------------------------------------------------------------*/
+
+//- Expression wrap of const reference to fvMatrix
+template<class Matrix>
+class fvMatrixConstTmpWrap
+:
+    public fvMatrixExpression
+    <
+        fvMatrixConstTmpWrap<Matrix>,
+        ListConstRefWrap<typename Matrix::psiFieldType::value_type>, // diag
+        ListConstRefWrap<typename Matrix::psiFieldType::value_type>, // upper
+        ListConstRefWrap<typename Matrix::psiFieldType::value_type>, // lower
+        GeometricFieldConstRefWrap<typename Matrix::faceFluxFieldType>, // fflux
+        ListConstRefWrap<typename Matrix::psiFieldType::value_type>  // source
+    >
+{
+public:
+
+    static constexpr bool is_leaf = false;  //true;
+
+    //- The fvMatrix type
+    typedef tmp<Matrix> this_type;
+
+    //- Type to return for internal field
+    typedef typename Matrix::psiFieldType::value_type value_type;
+
+    //- Type to return for containers
+    typedef ListConstRefWrap<value_type> DiagExpr;
+    typedef ListConstRefWrap<value_type> UpperExpr;
+    typedef ListConstRefWrap<value_type> LowerExpr;
+    typedef GeometricFieldConstRefWrap
+    <
+        typename Matrix::faceFluxFieldType
+    > FaceFluxExpr;
+    typedef ListConstRefWrap<value_type> SourceExpr;
+
+
+private:
+
+    const this_type elems_;
+
+
+public:
+
+    // Construct from components
+    fvMatrixConstTmpWrap(const this_type& elems)
+    :
+        fvMatrixExpression
+        <
+            fvMatrixConstTmpWrap<Matrix>,
+            DiagExpr,
+            UpperExpr,
+            LowerExpr,
+            FaceFluxExpr,
+            SourceExpr
+        >
+        (
+            elems().hasDiag(),
+            elems().hasUpper(),
+            elems().hasLower(),
+            elems().hasFaceFluxCorrection(),
+            elems().dimensions()
+        ),
+        elems_(elems)
+    {}
+
+
+    // lduMatrix part
+
+        DiagExpr diag() const
+        {
+            return elems_().diag();
+        }
+
+        UpperExpr upper() const
+        {
+            return elems_().upper();
+        }
+
+        LowerExpr lower() const
+        {
+            return elems_().lower();
+        }
+
+
+    // fvMatrix
+
+        SourceExpr source() const
+        {
+            return elems_().source();
+        }
+
+        UpperExpr internalCoeffs(const label i) const
+        {
+            return
+            (
+                elems_().internalCoeffs().set(i)
+              ? elems_().internalCoeffs()[i]
+              : List<value_type>::null()
+            );
+        }
+
+        UpperExpr boundaryCoeffs(const label i) const
+        {
+            return
+            (
+                elems_().boundaryCoeffs().set(i)
+              ? elems_().boundaryCoeffs()[i]
+              : List<value_type>::null()
+            );
+        }
+
+        FaceFluxExpr faceFluxCorrection() const
+        {
+            return *const_cast<Matrix&>
+            (
+                elems_()
+            ).faceFluxCorrectionPtr();
         }
 };
 
