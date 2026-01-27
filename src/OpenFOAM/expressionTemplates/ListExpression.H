@@ -92,7 +92,7 @@ public:
     template<class Container>
     Container& fill(Container& lst) const
     {
-        auto& expr = static_cast<E const&>(*this);
+        const auto& expr = static_cast<E const&>(*this);
         int loopLen = this->size();
 #ifdef _OPENMP
         _Pragma("omp target teams distribute parallel for if(loopLen > 1000)")
