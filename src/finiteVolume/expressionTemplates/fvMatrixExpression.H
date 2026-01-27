@@ -360,7 +360,7 @@ public:
                         static_cast<const labelUList&>(intID)
                     );
                     // Internal : evaluate all at once
-                    ListsRefWrap<UpperExpr>(intExprs).evaluate(intExpr, intID);
+                    ListsRefWrap<UpperExpr>(intExprs).evaluate(intExpr);
 
                     // Boundary : register 'chunks' for destination container
                     ListsRefWrap<FieldType> bouExpr
@@ -369,7 +369,7 @@ public:
                         static_cast<const labelUList&>(intID)
                     );
                     // Boundary : evaluate all at once
-                    ListsRefWrap<UpperExpr>(bouExprs).evaluate(bouExpr, intID);
+                    ListsRefWrap<UpperExpr>(bouExprs).evaluate(bouExpr);
                 }
                 else
                 {

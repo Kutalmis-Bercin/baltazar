@@ -92,7 +92,7 @@ public:
     template<class Container>
     Container& fill(Container& lst) const
     {
-        auto& expr = static_cast<E const&>(*this);
+        const auto& expr = static_cast<E const&>(*this);
         int loopLen = this->size();
 #ifdef _OPENMP
         _Pragma("omp target teams distribute parallel for if(loopLen > 1000)")
@@ -2520,8 +2520,8 @@ public:
     template<class Container>
     ListsRefWrap(Container& ds)
     {
-        data_.resize_nocopy(ds.size());
         const label n = ds.size();
+        data_.resize_nocopy(n);
         for (label i = 0; i < n; ++i)
         {
             V& vals = static_cast<V&>(ds[i]);
@@ -2534,8 +2534,8 @@ public:
     template<class Container, class ElemOp>
     ListsRefWrap(Container& ds, const ElemOp& insertOp)
     {
-        data_.resize_nocopy(ds.size());
         const label n = ds.size();
+        data_.resize_nocopy(n);
         label dataIndex = 0;
         for (label i = 0; i < n; ++i)
         {
@@ -2544,6 +2544,8 @@ public:
         data_.setSize(dataIndex);
         init();
     }
+
+    // Compacting constructor for selected elements
     template<class Container>
     ListsRefWrap(Container& ds, const labelUList& elems)
     {
@@ -2569,7 +2571,8 @@ public:
     //- ListExpression::evaluate. Maybe do resizing externally?
     void resize_nocopy(const label)
     {}
-    //- Assignment
+
+    //- Assignment of selected elements
     template<typename E, class Container >
     void evaluate(ListsRefWrap<E>& exprWarp, const Container & ds)
     {
@@ -2579,10 +2582,42 @@ public:
 #endif
         for (label i = 0; i < loop_len; ++i)
         {
-            auto src = (*this).cbegin() + i;
             const auto ve(whichVecElem(i));
+            auto src = (*this).cbegin() + i;
             exprWarp(ds[ve.first()],ve.second()) = *src;
         }
+    }
+
+    //- Assignment (assumes created using compacting constructor)
+    template<typename E>
+    void evaluate(ListsRefWrap<E>& exprWarp)
+    {
+        const label loop_len = this->size();
+#if defined(__STDPAR__) \
+    && defined(__cpp_lib_execution) && (__cpp_lib_execution >= 201902L)
+        auto idx = std::views::iota(label(0), loop_len);
+        std::transform
+        (
+            std::execution::par_unseq,
+            idx.begin(), idx.end(),
+            exprWarp.begin(),
+            [&](label i)
+            {
+                const auto& t = *this;
+                return t[i];
+            }
+        );
+#else
+    #ifdef _OPENMP
+        _Pragma("omp target teams distribute parallel for if(loop_len > 1000)")
+    #endif
+        for (label i = 0; i < loop_len; ++i)
+        {
+            const auto ve(whichVecElem(i));
+            const auto src = (*this).cbegin() + i;
+            exprWarp(ve.first(),ve.second()) = *src;
+        }
+#endif
     }
 
     template<typename E>
@@ -2769,12 +2804,7 @@ public:
         {}
         iterator(const iterator& it) = default;
         iterator() = delete;
-        iterator& operator=(const iterator& it)
-        {
-            base_ = it.base_;
-            index_ = it.index_;
-            return *this;
-        };
+        iterator& operator=(const iterator& it) = default;
 
     // Indexing operators
 
