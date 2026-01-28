@@ -126,13 +126,38 @@ public:
         //     idx[i] = i;
         // }
         auto idx = std::views::iota(label(0), loopLen);
-        std::transform
-        (
-            std::execution::par_unseq,
-            idx.begin(), idx.end(),
-            lst.begin(),
-            [&](label i) { return expr[i]; }
-        );
+        if (expr.is_alias(&lst))
+        {
+            // Need temporary storage to avoid overwriting source data
+            #ifdef DEBUG_ET
+            DebugVar(long(&lst));
+            #endif
+            std::vector<typename E::value_type> temp(loopLen);
+            std::transform
+            (
+                std::execution::par_unseq,
+                idx.begin(), idx.end(),
+                temp.begin(),
+                [&](label i) { return expr[i]; }
+            );
+            std::copy
+            (
+                std::execution::par_unseq,
+                temp.begin(),
+                temp.end(),
+                lst.begin()
+            );
+        }
+        else
+        {
+            std::transform
+            (
+                std::execution::par_unseq,
+                idx.begin(), idx.end(),
+                lst.begin(),
+                [&](label i) { return expr[i]; }
+            );
+        }
     #else
         for (label i = 0; i < loopLen; ++i)
         {
@@ -227,6 +252,11 @@ public:
     auto size() const noexcept
     {
         return elems_.size();
+    }
+
+    bool is_alias(const void* lst) const noexcept
+    {
+        return (&elems_ == lst);
     }
 
     typedef typename List<T>::const_iterator const_iterator;
@@ -337,6 +367,11 @@ public:
         return elems_.size();
     }
 
+    bool is_alias(const void* lst) const noexcept
+    {
+        return (&elems_ == lst);
+    }
+
     typedef typename List<T>::const_iterator const_iterator;
     auto cbegin() const
     {
@@ -398,6 +433,11 @@ public:
     auto size() const noexcept
     {
         return elems_.size();
+    }
+
+    bool is_alias(const void* lst) const noexcept
+    {
+        return (&elems_ == lst);
     }
 
     typedef typename List<T>::const_iterator const_iterator;
@@ -595,6 +635,11 @@ public:
         return elems_().size();
     }
 
+    bool is_alias(const void* lst) const noexcept
+    {
+        return (&elems_() == lst);
+    }
+
     typedef typename List<T>::const_iterator const_iterator;
     auto cbegin() const
     {
@@ -655,6 +700,11 @@ public:
     auto size() const noexcept
     {
         return elems_().size();
+    }
+
+    bool is_alias(const void* lst) const noexcept
+    {
+        return (&elems_() == lst);
     }
 
     // //- Define our own iterator so we can refer to it. 'normal', e.g. double*
@@ -806,6 +856,11 @@ public:
     auto size() const noexcept
     {
         return size_;
+    }
+
+    bool is_alias(const void* lst) const noexcept
+    {
+        return false;
     }
 
     struct const_iterator
@@ -975,6 +1030,11 @@ public:
         return addr_.size();
     }
 
+    bool is_alias(const void* lst) const noexcept
+    {
+        return false;   //?(&values_ == lst);
+    }
+
     struct const_iterator
     {
         // See IndirectListBase::const_iterator
@@ -1124,6 +1184,11 @@ public:                                                                        \
                                                                                \
     auto size() const noexcept { return u_.size(); }                           \
                                                                                \
+    bool is_alias(const void* lst) const noexcept                              \
+    {                                                                          \
+        return u_.is_alias(lst);                                               \
+    }                                                                          \
+                                                                               \
     struct const_iterator                                                      \
     {                                                                          \
         typedef typename E1::const_iterator ConstIter;                         \
@@ -1263,6 +1328,11 @@ public:
     }
 
     auto size() const noexcept { return u_.size(); }
+
+    bool is_alias(const void* lst) const noexcept
+    {
+        return u_.is_alias(lst);
+    }
 
     struct const_iterator
     {
@@ -1408,6 +1478,11 @@ public:                                                                        \
         return BaseFunc(u_[i], v_[i]);                                         \
     }                                                                          \
     auto size() const noexcept { return Foam::max(u_.size(), v_.size()); }     \
+                                                                               \
+    bool is_alias(const void* lst) const noexcept                              \
+    {                                                                          \
+        return u_.is_alias(lst) || v_.is_alias(lst);                           \
+    }                                                                          \
                                                                                \
     struct const_iterator                                                      \
     {                                                                          \
@@ -1632,6 +1707,11 @@ public:                                                                        \
         return u_[i] Op v_[i];                                                 \
     }                                                                          \
     auto size() const noexcept { return Foam::max(u_.size(), v_.size()); }     \
+                                                                               \
+    bool is_alias(const void* lst) const noexcept                              \
+    {                                                                          \
+        return u_.is_alias(lst) || v_.is_alias(lst);                           \
+    }                                                                          \
                                                                                \
     struct const_iterator                                                      \
     {                                                                          \
@@ -1973,6 +2053,11 @@ public:
         return Foam::max(Foam::max(u_.size(), v_.size()), weight_.size());
     }
 
+    bool is_alias(const void* lst) const noexcept
+    {
+        return u_.is_alias(lst) || v_.is_alias(lst) || weight_.is_alias(lst);
+    }
+
     struct const_iterator
     {
         typedef typename E1::const_iterator E1Iter;
@@ -2141,6 +2226,11 @@ public:
         // Force error if used. Requires lower levels to use max() and hope
         // that one of the arguments has size.
         return -1;
+    }
+
+    bool is_alias(const void* lst) const noexcept
+    {
+        return false;
     }
 
     struct const_iterator
@@ -2326,6 +2416,10 @@ public:
     }
     label size() const { return total_size_; }
 
+    bool is_alias(const void* lst) const noexcept
+    {
+        return false;
+    }
 
     typedef value_type* pointer;
     typedef value_type& reference;
@@ -2646,6 +2740,10 @@ public:
 
     label size() const { return total_size_; }
 
+    bool is_alias(const void* lst) const noexcept
+    {
+        return false;
+    }
 
     typedef value_type* pointer;
     typedef value_type& reference;
