@@ -106,12 +106,8 @@ public:
             dimensions_(dimensions)
         {
             //Pout<< "fvMatrixExpression :" << nl
-            //    << "    E        : "
-            //    << boost::core::demangle(typeid(E).name())
-            //    << nl
-            //    << "    DiagExpr : "
-            //    << boost::core::demangle(typeid(DiagExpr).name())
-            //    << endl;
+            //    << "    E        : " << error::demangle<E>() << nl
+            //    << "    DiagExpr : " << error::demangle<DiagExpr>() << endl;
         }
 
 
@@ -765,10 +761,8 @@ public:
         v_(v)
     {
         //Pout<< "fvm_add :" << nl
-        //    << "    u_ : " << boost::core::demangle(typeid(u_).name())
-        //    << nl
-        //    << "    v_ : " << boost::core::demangle(typeid(v_).name())
-        //    << endl;
+        //    << "    u_ : " << error::demangle(typeid(u_)) << nl
+        //    << "    v_ : " << error::demangle(typeid(v_)) << endl;
     }
 
 
@@ -1217,13 +1211,9 @@ public:
         source_(source)
     {
         //Pout<< "fvMatrixInternal :" << nl
-        //    << "    diag_  : " << boost::core::demangle(typeid(diag_).name())
-        //    << nl
-        //    << "    source_: "
-        //    << boost::core::demangle(typeid(source_).name())
-        //    << nl
-        //    << "    *this  : " << boost::core::demangle(typeid(*this).name())
-        //    << endl;
+        //    << "    diag_  : " << error::demangle(typeid(diag_)) << nl
+        //    << "    source_: " << error::demangle(typeid(source_)) << nl
+        //    << "    *this  : " << error::demangle(typeid(*this)) << endl;
     }
 
     // Construct from component expressions

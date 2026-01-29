@@ -89,11 +89,8 @@ public:
         oriented_(oriented)
     {
         //Pout<< "GeometricFieldExpression :" << nl
-        //    << "    E          : "
-        //    << boost::core::demangle(typeid(E).name())
-        //    << nl
-        //    << "    IntExpr   : "
-        //    << boost::core::demangle(typeid(IntExpr).name()) << nl
+        //    << "    E          : " << error::demangle<E>() << nl
+        //    << "    IntExpr    : " << error::demangle<IntExpr>() << nl
         //    << "    dimensions : " << dimensions_ << nl
         //    << "    oriented   : " << oriented_ << nl
         //    << endl;
@@ -789,11 +786,8 @@ public:
         elems_(elems, true)
     {
         //Pout<< "GeometricFieldConstTmpWrap :" << nl
-        //    << "    this_type  : "
-        //    << boost::core::demangle(typeid(this_type).name())
-        //    << nl
-        //    << "    PatchExpr  : "
-        //    << boost::core::demangle(typeid(IntExpr).name()) << nl
+        //    << "    this_type  : " << error::demangle<this_type>() << nl
+        //    << "    PatchExpr  : " << error::demangle<IntExpr>() << nl
         //    << endl;
     }
 
@@ -817,20 +811,15 @@ public:
         elems_(w.elems_)
     {
         //Pout<< "GeometricFieldConstTmpWrap copy :" << nl
-        //    << "    this_type  : "
-        //    << boost::core::demangle(typeid(this_type).name())
-        //    << nl
-        //    << "    PatchExpr  : "
-        //    << boost::core::demangle(typeid(IntExpr).name()) << nl
+        //    << "    this_type  : " << error::demangle<this_type>() << nl
+        //    << "    PatchExpr  : " << error::demangle<IntExpr>() << nl
         //    << endl;
     }
 
     ~GeometricFieldConstTmpWrap()
     {
         //Pout<< "~GeometricFieldConstTmpWrap destructor :" << nl
-        //    << "    this_type  : "
-        //    << boost::core::demangle(typeid(this_type).name())
-        //    << nl
+        //    << error::demangle<this_type>() << nl
         //    << endl;
     }
 
