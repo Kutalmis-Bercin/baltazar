@@ -194,7 +194,7 @@ void Foam::epsilonWallFunctionFvPatchScalarField::calculate
     const scalar kappa = wallCoeffs_.kappa();
     const scalar yPlusLam = wallCoeffs_.yPlusLam();
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const labelUList& faceCells = patch.faceCells();
 

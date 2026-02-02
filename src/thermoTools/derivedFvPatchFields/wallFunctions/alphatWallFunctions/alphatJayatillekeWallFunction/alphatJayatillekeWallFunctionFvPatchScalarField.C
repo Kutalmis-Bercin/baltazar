@@ -82,7 +82,8 @@ tmp<scalarField> alphatJayatillekeWallFunctionFvPatchScalarField::yPlus
     }
     else
     {
-        const scalarField& y = turbModel.y()[patchi];
+        scalarField y(1./this->patch().deltaCoeffs())        
+
         const fvPatchVectorField& Uw = turbModel.U().boundaryField()[patchi];
 
         return
@@ -238,7 +239,7 @@ void alphatJayatillekeWallFunctionFvPatchScalarField::updateCoeffs()
 
     const scalarField yPlusp(yPlus(turbModel));
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const tmp<scalarField> tmuw = turbModel.mu(patchi);
     const scalarField& muw = tmuw();

@@ -52,7 +52,7 @@ tmp<scalarField> atmNutUWallFunctionFvPatchScalarField::calcNut() const
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const fvPatchVectorField& Uw = U(turbModel).boundaryField()[patchi];
     const vectorField Up(Uw.patchInternalField() - Uw);

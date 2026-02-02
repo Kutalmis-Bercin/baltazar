@@ -111,7 +111,7 @@ void Foam::kaqRWallFunctionFvPatchScalarField::manipulateMatrix
                 internalField().group()
             )
         );
-        const scalarField& y = turbModel.y()[patchi];
+        scalarField y(1./this->patch().deltaCoeffs())        
         const tmp<scalarField> tnuw = turbModel.nu(patchi);
         const scalarField& nuw = tnuw();
         const nutWallFunctionFvPatchScalarField& nutWF =

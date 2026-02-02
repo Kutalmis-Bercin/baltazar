@@ -86,7 +86,7 @@ tmp<scalarField> nutkFilmWallFunctionFvPatchScalarField::calcUTau
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const tmp<volScalarField> tk = turbModel.k();
     const volScalarField& k = tk();
@@ -258,7 +258,7 @@ tmp<scalarField> nutkFilmWallFunctionFvPatchScalarField::yPlus() const
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const fvPatchVectorField& Uw = turbModel.U().boundaryField()[patchi];
 

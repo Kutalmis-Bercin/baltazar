@@ -177,7 +177,7 @@ Foam::nutUWallFunctionFvPatchScalarField::calcYPlus
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     const tmp<scalarField> tnuw = turbModel.nu(patchi);
     const scalarField& nuw = tnuw();
@@ -297,7 +297,7 @@ Foam::nutUWallFunctionFvPatchScalarField::yPlus() const
         )
     );
 
-    const scalarField& y = turbModel.y()[patchi];
+    scalarField y(1./this->patch().deltaCoeffs())        
 
     tmp<scalarField> tnuw = turbModel.nu(patchi);
     const scalarField& nuw = tnuw();
