@@ -27,7 +27,6 @@ License
 
 #include "fvcSurfaceOps.H"
 #include "fvMesh.H"
-#include "fusedGaussLaplacianScheme.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
