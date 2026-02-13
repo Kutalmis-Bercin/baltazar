@@ -260,7 +260,7 @@ do
                 -o -name '*.[ht]pp' ${opt_extra:+-o -name '*.cpp'} \
                 -o -name '*.[ht]xx' ${opt_extra:+-o -name '*.cxx'} \
             \)  \
-            -exec ln "$link_option" {} . \;
+            -exec ln "$link_option" --target-directory . {} +
     )
     else
         echo "$Script error: failed to create include directory $incDir" 1>&2
