@@ -91,7 +91,12 @@ To add your contributions, either bug fixes or enhancements or brand-new
 functionalities, you can follow the terminal-based steps below by substituting
 `<>`-enclosed texts, **or adopting any other suitable method that differs from
 the list below**, e.g. using
-[GitLab UI based steps](https://docs.gitlab.com/user/project/repository/branches/):
+[GitLab UI based steps](https://docs.gitlab.com/user/project/repository/branches/).
+
+If your contributions are trivial to change and test, e.g. when you want to
+change `XXX` to `YYY` on line `ZZZ` of some file, please open a new issue
+and make the change request. Otherwise, please follow the suggested workflow
+below:
 
 - [Fork OpenFOAM&reg; repository](https://docs.gitlab.com/user/project/repository/forking_workflow/).
   - Go to [OpenFOAM&reg; repository](https://gitlab.com/openfoam/core/openfoam).
