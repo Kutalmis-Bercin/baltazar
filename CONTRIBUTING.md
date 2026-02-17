@@ -1,7 +1,7 @@
 # Contributions to OpenFOAM&reg;
 
 Many thanks for considering and taking the time to contribute
-to OpenFOAM&reg;, the academy-/industry-leading forever-open-source
+to OpenFOAM&reg;, the academia- and industry-leading, forever-open-source
 general-purpose fluid simulation software!
 
 The following is a set of guidelines for contributing to OpenFOAM&reg;, which
@@ -30,7 +30,7 @@ To create a bug ticket:
 - Click [`New item`](https://docs.gitlab.com/user/project/issues/create_issues/) button on the top right panel.
 - Select the `bug` template from the `Description` panel.
 - Fill out the required template with as many details as possible, the
-information it asks for help the maintainers and the OpenFOAM&reg; community
+information it asks for helps the maintainers and the OpenFOAM&reg; community
 resolve the issue faster.
 - Hit the `Create issue` button on the bottom right panel.
 
@@ -49,10 +49,10 @@ To this end, please action as follows:
 - Comment on the issue to let others know you are working on it to prevent
   duplicate effort.
 - Reproduce the issue.
-  - If you can't reproduce the issue or find simpler way to reproduce, comment
+  - If you can't reproduce the issue or find a simpler way to reproduce, comment
     on the issue. If you can, comment to confirm, noting your OpenFOAM&reg;
     environment if it's different.
-- Isolate the culprit as narrow as possible, and report any progress.
+- Isolate the culprit as narrowly as possible, and report any progress.
 - If possible, determine the minimal and most effective code change required to
   correct the behaviour without introducing new issues and breaking the
   backward compatibility.
@@ -78,8 +78,8 @@ You can browse open merge requests at
 When reviewing a merge request, try to stress test the changes and report
 anything suspicious directly in the merge-request discussion.
 
-> Please refrain from asking questions for general learning or conceptual
-explanations such as "How does this code work?".
+> For conceptual or learning questions, such as "how does this code work?",
+please prefer using community forums instead of merge request discussions.
 
 If the problem needs broader tracking, report it via the OpenFOAM&reg; issue
 tracker by following the section: [Reporting bugs](#reporting-bugs), and link
@@ -101,7 +101,7 @@ below:
 - [Fork OpenFOAM&reg; repository](https://docs.gitlab.com/user/project/repository/forking_workflow/).
   - Go to [OpenFOAM&reg; repository](https://gitlab.com/openfoam/core/openfoam).
   - Click `Fork` button on the top right panel.
-  - Fill out the `Fork project` form - preferably with `Only the default branch master` option active.
+  - Fill out the `Fork project` form.
   - Click `Fork project` button at the bottom panel.
 - Clone the forked repository using the terminal (`git` needs to be available - see [basic git operations](https://docs.gitlab.com/topics/git/basics/)):
 
@@ -129,14 +129,13 @@ git push --set-upstream origin <feature-branch-name>
   feedback and ask questions. Note that the review is mostly *voluntary*; therefore,
   please expect considerable delays in responses. Also, note that the merge
   is not guaranteed.
-- After your work is merged, [unlink your fork](https://docs.gitlab.com/user/project/repository/forking_workflow/#unlink-a-fork) from its upstream repository or delete your fork if you don't intend to make more contributions.
+- If you don't intend to make more contributions in the future after your work is
+merged, you can [unlink your fork](https://docs.gitlab.com/user/project/repository/forking_workflow/#unlink-a-fork) from its upstream repository or delete your fork.
 
 ### Licensing and copyright
 
 - OpenFOAM&reg; is distributed under the GNU General Public License version 3
 (GPLv3), see [LICENSE](./LICENSE.md) for the details.
-- By contributing to this repository, you agree that your contributions are
-licensed under the same terms as the project.
 
 ## Style guide
 
@@ -149,10 +148,10 @@ capitals:
     - `BUG`: Bug fixes for reported issues.
     - `DOC`: New or improved code documentation.
     - `COMP`: New or improved code related to compiler behaviour and compilation processes.
-    - `CONFIG`: Codes related to software configuration, e.g. `config.sh`.
-    - `DEFEATURE`: Codes or functionalities that need to be deprecated/removed.
+    - `CONFIG`: Code related to software configuration, e.g. `config.sh`.
+    - `DEFEATURE`: Code or functionalities that need to be deprecated/removed.
     - `REVERT`: Commits that need to be reverted.
-    - `SUBMODULE`: Codes related to the [`modules`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/modules) or [`plugins`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/plugins).
+    - `SUBMODULE`: Code related to the [`modules`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/modules) or [`plugins`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/plugins).
     - `STYLE`: New or improved style changes, e.g. removing trailing blank lines.
     - `TUT`: Any changes to the [`tutorials`](https://gitlab.com/openfoam/core/openfoam/-/tree/master/tutorials).
     - `ENH`: New or improved code for the remaining context.
@@ -166,7 +165,7 @@ ENH: functionObjects: ...
 - Limit the title message to 72 characters, preferably around 50 characters.
 - If applicable, crosslink the commit with the relevant issue after the title:
 e.g. `... (fixes #1234)` or `... (#1234)` - see [GitLab Doc](https://docs.gitlab.com/user/project/issues/crosslinking_issues/#from-commit-messages) for the details.
-- No end punctuations.
+- No end punctuation.
 
 #### Commit body
 
@@ -176,7 +175,7 @@ e.g. `... (fixes #1234)` or `... (#1234)` - see [GitLab Doc](https://docs.gitlab
 - Always leave the second line blank.
 - Wrap the body message to 72 characters.
 - Use imperative clauses: e.g. use `add func ...` instead of `adds func ...` or `added func ...`.
-- Use hypens for the bullet points, if needed, e.g.:
+- Use hyphens for the bullet points, if needed, e.g.:
 ```
 <tag>: <context>: <message>
 
@@ -228,7 +227,7 @@ if you have any feedback outside of the contribution scope.
 
 ## Acknowledgements
 
-We appreciate the efforts of the entire habitat of OpenFOAM&reg; users in
+We appreciate the efforts of the entire community of OpenFOAM&reg; users in
 [contributing](./CONTRIBUTORS.md) to the improvement and evolution of this
 powerful CFD tool.
 
