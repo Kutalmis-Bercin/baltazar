@@ -38,7 +38,7 @@ One–two sentences to explain the contribution, e.g.
 
 
 <details>
-<summary><strong>Click to expand/collapse all issue details</strong></summary>
+<summary><strong>Click to expand/collapse all merge-request details</strong></summary>
 
 <details open>
 <summary><strong>Description</strong></summary>
