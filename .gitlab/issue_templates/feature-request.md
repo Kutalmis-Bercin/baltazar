@@ -33,7 +33,7 @@ One–two sentences to explain the feature request, e.g.
 
 
 <details>
-<summary><strong>Click to expand/collapse all issue details</strong></summary>
+<summary><strong>Click to expand/collapse all feature-request details</strong></summary>
 
 
 <details open>
