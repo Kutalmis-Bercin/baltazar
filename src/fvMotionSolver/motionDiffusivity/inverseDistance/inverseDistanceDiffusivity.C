@@ -68,17 +68,29 @@ Foam::inverseDistanceDiffusivity::inverseDistanceDiffusivity
 
 void Foam::inverseDistanceDiffusivity::correct()
 {
-    faceDiffusivity_ =
-        dimensionedScalar("one", dimLength, 1)
-       /fvc::interpolate
+    volScalarField y_
+    (
+        IOobject
         (
-            wallDist::New
-            (
-                mesh(),
-                patchDistMethods::meshWave::typeName,
-                mesh().boundaryMesh().patchSet(patchNames_)
-            ).y()
-        );
+            "y",
+            mesh().time().timeName(),
+            mesh()
+        ),
+        mesh(),
+        dimLength,
+        zeroGradientFvPatchScalarField::typeName
+    );
+    
+    y_.primitiveFieldRef() = 
+        wallDist::New
+        (
+            mesh(),
+            patchDistMethods::meshWave::typeName,
+            mesh().boundaryMesh().patchSet(patchNames_)
+        ).y();
+    y_.correctBoundaryConditions();
+
+    faceDiffusivity_ = dimensionedScalar("one", dimLength, 1)/fvc::interpolate(y_);
 }
 
 
