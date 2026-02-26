@@ -98,31 +98,30 @@ int main(int argc, char *argv[])
     while (simple.loop())
     {
         Info<< "Time = " << runTime.timeName() << nl << endl;
-
-        // Do any mesh changes
-        mesh.controlledUpdate();
-
-        if (mesh.changing())
-        {
-            MRF.update();
+        if (simple.frozenFlow())
+	    {   
+            continue;
         }
+		// Do any mesh changes
+		mesh.controlledUpdate();
+		if (mesh.changing())
+		{
+		    MRF.update();
+		}
 
-        // --- Pressure-velocity SIMPLE corrector
-        {
-            #include "UEqn.H"
-            #include "pEqn.H"
-        }
+		// --- Pressure-velocity SIMPLE corrector
+		{
+		    #include "UEqn.H"
+		    #include "pEqn.H"
+		}
 
-        laminarTransport.correct();
-        turbulence->correct();
-
+		laminarTransport.correct();
+		turbulence->correct();
+	
         runTime.write();
 
         runTime.printExecutionTime(Info);
     }
-
-    Info<< "End\n" << endl;
-
     return 0;
 }
 
